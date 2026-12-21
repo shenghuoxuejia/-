@@ -1,0 +1,36 @@
+// Capture the final clean-music UI with a trusted click (so Web Audio is allowed to start)
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const port = 9333, here = 'C:/Users/hanjingyao/Desktop/中式园林/.build-tmp';
+const targetPath = process.argv[2] || (here + '/garden.html');
+const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+const target = targets.find(t => t.type === 'page');
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+let id = 0; const pending = new Map(); const events = [];
+ws.onmessage = ev => { const m = JSON.parse(ev.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } else events.push(m); };
+await new Promise(r => ws.onopen = r);
+const send = (method, params = {}) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const evalv = async (expression) => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.result?.exceptionDetails) return { __exc: r.result.exceptionDetails.text + ' ' + (r.result.exceptionDetails.exception?.description || '') }; return r.result?.result?.value; };
+await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable');
+await send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
+await send('Emulation.setTouchEmulationEnabled', { enabled: false });
+await send('Page.navigate', { url: pathToFileURL(targetPath).href + '?v=' + Date.now() });
+for (let i = 0; i < 120; i++) { await sleep(250); const s = await evalv('window.__lianyuan?.ready ? "1" : ""'); if (s === '1') break; }
+await sleep(600);
+const mouse = async (type, x, y, button = 'left') => await send('Input.dispatchMouseEvent', { type, x, y, button, clickCount: type === 'mouseMoved' ? 0 : 1 });
+const click = async (p) => { await mouse('mouseMoved', p.x, p.y); await mouse('mousePressed', p.x, p.y); await mouse('mouseReleased', p.x, p.y); };
+const rect = async (sel) => await evalv(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
+await click({ x: 1240, y: 640 });
+await sleep(6500);
+let shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true });
+fs.writeFileSync(here + '/shots/final_music_stage.png', Buffer.from(shot.result.data, 'base64'));
+await click(await rect('#btnInfo'));
+await sleep(1100);
+shot = await send('Page.captureScreenshot', { format: 'png', fromSurface: true });
+fs.writeFileSync(here + '/shots/final_music_drawer.png', Buffer.from(shot.result.data, 'base64'));
+const st = await evalv('JSON.stringify((()=>{const s=__lianyuan.getMusicState();return {playing:s.playing,ctx:s.contextState,pos:+s.position.toFixed(2),rms:+s.level.rms.toFixed(4),peak:+s.level.peak.toFixed(4),rt:s.runtime,text:document.getElementById("musicStateText").textContent,desc:document.querySelector(".music-panel p")?.textContent}})())');
+console.log('STATE', st);
+const errs = events.filter(e => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(e.params.type)) || (e.method === 'Log.entryAdded' && ['error', 'warning'].includes(e.params.entry.level)));
+console.log('ERRS', errs.length);
+ws.close(); process.exit(0);

@@ -62,6 +62,21 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(157,216,192,.9);
 .pill-btn.active svg{color:#b8ecd6}
 .pill-btn.accent{background:rgba(244,238,222,.93);color:#192b25;border-color:transparent}
 .pill-btn.accent:hover{background:#fffaf0;color:#10231d}
+.music-btn{position:relative;overflow:hidden}
+.music-btn .music-note{width:17px;height:17px}
+.music-btn .eq{display:none;align-items:flex-end;justify-content:center;gap:2px;height:16px;width:17px;flex:none;color:#f4d8a2}
+.music-btn .eq i{display:block;width:2.2px;border-radius:99px;background:currentColor;transform-origin:50% 100%;height:9px;opacity:.92}
+.music-btn .eq i:nth-child(1){height:6px;animation:eqPulse 1.12s ease-in-out -.1s infinite}
+.music-btn .eq i:nth-child(2){height:13px;animation:eqPulse 1.36s ease-in-out -.45s infinite}
+.music-btn .eq i:nth-child(3){height:9px;animation:eqPulse 1.2s ease-in-out -.75s infinite}
+.music-btn .eq i:nth-child(4){height:5px;animation:eqPulse 1.42s ease-in-out -.3s infinite}
+.music-btn.playing{background:linear-gradient(180deg,rgba(210,170,105,.32),rgba(116,87,48,.28));border-color:rgba(240,209,154,.62);color:#fff4df;
+  box-shadow:0 8px 26px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12),0 0 24px rgba(223,170,92,.16)}
+.music-btn.playing .music-note{display:none}
+.music-btn.playing .eq{display:inline-flex}
+.music-btn.pending .music-note{animation:noteBreath 1.5s ease-in-out infinite}
+@keyframes eqPulse{0%,100%{transform:scaleY(.28)}50%{transform:scaleY(1)}}
+@keyframes noteBreath{0%,100%{opacity:.5}50%{opacity:1}}
 
 .gesture-hint{position:absolute;left:50%;top:30px;transform:translateX(-50%);z-index:5;padding:9px 17px;border-radius:999px;
   background:rgba(8,21,17,.38);border:1px solid rgba(240,236,220,.13);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -128,6 +143,34 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(157,216,192,.9);
 .time-readout .hhmm{font:500 32px/1 var(--serif);letter-spacing:.03em;font-variant-numeric:tabular-nums;color:#fbf4e3}
 .time-readout .meta{font:500 11px/1.2 var(--sans);letter-spacing:.1em;color:rgba(239,216,178,.82);white-space:nowrap}
 .time-marks{display:flex;justify-content:space-between;margin-top:5px;font:400 10px/1 var(--sans);letter-spacing:.06em;color:rgba(234,232,214,.4)}
+.sky-modes{display:flex;gap:6px;margin-top:11px}
+.sky-btn{appearance:none;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);color:rgba(238,236,222,.66);
+  font:500 11px/1 var(--sans);letter-spacing:.12em;cursor:pointer;white-space:nowrap;
+  transition:background .25s,color .25s,border-color .25s,box-shadow .25s,transform .2s}
+.sky-btn svg{width:13px;height:13px;flex:none}
+.sky-btn:hover{color:#fbf7ea;background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.18)}
+.sky-btn:active{transform:translateY(1px)}
+.sky-btn:focus-visible{outline:2px solid rgba(174,229,207,.8);outline-offset:2px}
+.sky-btn.active[data-sky="day"]{color:#fff2d2;border-color:rgba(247,206,128,.52);background:linear-gradient(180deg,rgba(243,192,108,.28),rgba(193,133,66,.14));box-shadow:0 0 16px rgba(244,184,96,.14)}
+.sky-btn.active[data-sky="night"]{color:#e3edff;border-color:rgba(152,182,236,.48);background:linear-gradient(180deg,rgba(96,130,196,.32),rgba(50,74,122,.18));box-shadow:0 0 16px rgba(110,146,214,.16)}
+.drawer-sky{margin-top:11px}
+.drawer-sky .sky-btn{padding:7px 8px}
+.music-panel{border:1px solid rgba(255,255,255,.09);border-radius:15px;padding:14px 14px 13px;margin-bottom:4px;
+  background:linear-gradient(155deg,rgba(214,170,104,.11),rgba(126,180,154,.055) 55%,rgba(255,255,255,.02))}
+.music-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.music-title{display:flex;flex-direction:column;gap:5px}
+.music-title b{font:600 19px/1.15 var(--serif);letter-spacing:.12em;color:#fbf3e2}
+.music-title em{font:500 10px/1.2 var(--sans);font-style:normal;letter-spacing:.14em;color:rgba(236,206,154,.84)}
+.info-body .music-desc{font:400 12px/1.85 var(--serif);letter-spacing:.04em;color:rgba(240,235,220,.7);margin:11px 0 11px;text-align:justify}
+.music-phases{display:flex;flex-wrap:wrap;gap:6px}
+.music-phases span{font:500 9.5px/1 var(--sans);letter-spacing:.06em;padding:5px 7px;border-radius:999px;background:rgba(255,255,255,.05);color:rgba(230,226,208,.56);white-space:nowrap}
+.music-panel .round-btn{width:36px;height:36px}
+.music-volume{display:flex;align-items:center;gap:9px;margin-top:10px;font:500 10.5px/1 var(--sans);letter-spacing:.1em;color:rgba(230,226,208,.56)}
+.music-volume .range{flex:1;width:auto;min-width:0;height:18px}
+.music-volume b{min-width:22px;text-align:right;font:500 11px/1 var(--sans);color:rgba(245,228,196,.82);font-variant-numeric:tabular-nums}
+.music-volume .range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#d7b274 0%,#d7b274 var(--p),rgba(255,255,255,.14) var(--p),rgba(255,255,255,.14) 100%)}
+.music-volume .range{--acc:#d7b274;--edge:#d7b274}
 
 /* ---------- Info drawer ---------- */
 .info-panel{position:fixed;top:0;right:0;bottom:0;width:min(424px,100vw);z-index:30;display:flex;flex-direction:column;
@@ -243,9 +286,11 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(157,216,192,.9);
   .info-title{font-size:30px}
   .stat b{font-size:19px}
   .keyrow{font-size:11px}
+  .top-actions{gap:5px}
 }
 @media (prefers-reduced-motion:reduce){
   .brush::after{animation:none}
+  .music-btn .eq i,.music-btn.pending .music-note{animation:none}
   .info-panel,.toast,.loading,.pill-btn,.view-btn,.stage-chip,.round-btn{transition:none}
 }
 
@@ -273,6 +318,11 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(157,216,192,.9);
     <button id="btnFeed" class="pill-btn" type="button" aria-label="投食" title="撒一把鱼食，招来锦鲤">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12c2.6-3.4 6.2-4.8 9.8-4.8 2.7 0 5 1.1 6.5 3.1-1.3 2.8-3.8 5-7.1 5-3.4 0-6.5-1.2-9.2-3.3Z"/><path d="m19.8 10.3 2.2-2.4v8.2l-2.2-2.4"/><circle cx="8.2" cy="11.1" r=".55" fill="currentColor" stroke="none"/></svg>
       <span>投食</span>
+    </button>
+    <button id="btnMusic" class="pill-btn music-btn" type="button" aria-label="播放配乐《莲园牧歌》" aria-pressed="false" title="播放配乐《莲园牧歌》（M）">
+      <svg class="music-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 17.4V6.1l9.2-2v11.1"/><ellipse cx="6.9" cy="17.5" rx="2.35" ry="1.9"/><ellipse cx="16.1" cy="15.3" rx="2.35" ry="1.9"/><path d="M9.2 9.2l9.2-2"/></svg>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music-label">牧歌</span>
     </button>
     <button id="btnInfo" class="pill-btn accent" type="button" aria-label="园志" aria-expanded="false" aria-controls="infoPanel" title="展开园志与地质层次">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.2c2.8-.7 5.3-.4 7.5 1 2.2-1.4 4.7-1.7 7.5-1v13.2c-2.8-.7-5.3-.4-7.5 1-2.2-1.4-4.7-1.7-7.5-1Z"/><path d="M12 6.2v13.2"/><path d="M7.2 9.2c1.2-.1 2.3.1 3.2.6M7.2 12.5c1.2-.1 2.3.1 3.2.6M13.6 9.8c.9-.5 2-.7 3.2-.6M13.6 13.1c.9-.5 2-.7 3.2-.6"/></svg>
@@ -317,15 +367,25 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(157,216,192,.9);
     <div class="card-head">
       <div>
         <span class="eyebrow">晨昏流转 · SUN &amp; MOON</span>
-        <h2 id="timeCN">卯时 · 晨雾</h2>
+        <h2 id="timeCN">辰时 · 晨雾</h2>
       </div>
       <button id="dayPlay" class="round-btn" type="button" aria-label="开启昼夜流转" title="开启 / 暂停昼夜流转">
         <svg id="dayPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg>
       </button>
     </div>
-    <div class="time-readout"><span class="hhmm" id="timeHHMM">06:51</span><span class="meta" id="lightMeta">晨雾初开</span></div>
-    <input id="dayRange" class="range warm" type="range" min="0" max="24" step="0.02" value="6.85" aria-label="十二时辰日晷">
+    <div class="time-readout"><span class="hhmm" id="timeHHMM">07:24</span><span class="meta" id="lightMeta">晨雾初开</span></div>
+    <input id="dayRange" class="range warm" type="range" min="0" max="24" step="0.02" value="7.4" aria-label="十二时辰日晷">
     <div class="time-marks" aria-hidden="true"><span>子夜</span><span>卯时</span><span>午时</span><span>酉时</span><span>子夜</span></div>
+    <div class="sky-modes" role="group" aria-label="昼夜切换">
+      <button class="sky-btn" type="button" data-sky="day" aria-pressed="false" title="切到白昼（D）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+        <span>白昼</span>
+      </button>
+      <button class="sky-btn" type="button" data-sky="night" aria-pressed="true" title="切到月夜（N）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+        <span>月夜</span>
+      </button>
+    </div>
   </aside>
 
   <aside id="infoPanel" class="info-panel" aria-label="园志" aria-hidden="true">
@@ -339,7 +399,20 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(157,216,192,.9);
       </button>
     </div>
     <div class="info-body">
-      <p>把一座江南园林裁成五尺见方的青玉切片：左前是池，右后是岸。三孔石桥斜斜一卧，便把水面分作柳影与荷风；柳条垂进雾里，乌篷船摇过桥洞，一尾锦鲤恰好转过莲叶背面。</p>
+      <p>把一座江南园林裁成五尺见方的青玉切片：左前是池，右后是岸。三孔石桥斜斜一卧，便把水面分作柳影与荷风；柳条垂进雾里，乌篷船摇过桥洞，一尾锦鲤恰好转过莲叶背面。白昼里，太阳自东边柳梢升起、向西檐缓缓落下；入夜则换成一轮素月，沿同一片天幕走过长夜。</p>
+
+      <h3>园中清音 · PASTORAL AIR</h3>
+      <div class="music-panel">
+        <div class="music-panel-head">
+          <div class="music-title"><b>莲园牧歌</b><em id="musicStateText">未启 · 轻触即闻</em></div>
+          <button id="musicPlayMini" class="round-btn" type="button" aria-label="播放配乐《莲园牧歌》" aria-pressed="false" title="播放 / 暂停配乐（M）">
+            <svg id="musicPlayMiniIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg>
+          </button>
+        </div>
+<p class="music-desc">以 Web Audio 纯音合成的五声牧歌：清亮的笛音如风过草浪，筝弦轻拨如露落草叶，低回的长弓弦音揉着草原长调，如见风吹草低、云过原野。约两分零八秒一循环，可随时静听。</p>
+        <div class="music-phases" aria-hidden="true"><span>序·风起</span><span>一·牧笛</span><span>二·云野</span><span>三·柳岸</span><span>四·归笛</span></div>
+        <div class="music-volume"><span>音量</span><input id="musicVolume" class="range" type="range" min="0" max="100" step="1" value="78" aria-label="配乐音量" style="--p:78%"><b id="musicVolumeLabel">78</b></div>
+      </div>
 
       <h3>切片层次 · 自下而上</h3>
       <div class="layer-list">
@@ -365,13 +438,23 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(157,216,192,.9);
       <h3>晨昏 · 日晷</h3>
       <div class="drawer-time">
         <div class="drawer-time-top">
-          <div class="time-readout"><span class="hhmm timeHHMM">06:51</span><span class="meta lightMeta">晨雾初开</span></div>
+          <div class="time-readout"><span class="hhmm timeHHMM">07:24</span><span class="meta lightMeta">晨雾初开</span></div>
           <button id="dayPlayMini" class="round-btn" type="button" aria-label="开启昼夜流转" title="开启 / 暂停昼夜流转">
             <svg id="dayPlayMiniIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg>
           </button>
         </div>
-        <input class="range warm time-range" type="range" min="0" max="24" step="0.02" value="6.85" aria-label="在园志中调整十二时辰">
+        <input class="range warm time-range" type="range" min="0" max="24" step="0.02" value="7.4" aria-label="在园志中调整十二时辰">
         <div class="time-marks" aria-hidden="true"><span>子夜</span><span>卯时</span><span>午时</span><span>酉时</span><span>子夜</span></div>
+        <div class="sky-modes drawer-sky" role="group" aria-label="昼夜切换">
+          <button class="sky-btn" type="button" data-sky="day" aria-pressed="false" title="切到白昼（D）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+            <span>白昼</span>
+          </button>
+          <button class="sky-btn" type="button" data-sky="night" aria-pressed="true" title="切到月夜（N）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+            <span>月夜</span>
+          </button>
+        </div>
       </div>
 
       <h3>把玩之法</h3>
@@ -381,6 +464,8 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(157,216,192,.9);
         <div class="keyrow"><span>平移目光</span><kbd>右键 / Shift + 拖动</kbd></div>
         <div class="keyrow"><span>漾开一圈涟漪</span><kbd>轻点水面</kbd></div>
         <div class="keyrow"><span>切换机位</span><kbd>1 – 4</kbd></div>
+        <div class="keyrow"><span>白昼 / 月夜</span><kbd>D / N</kbd></div>
+        <div class="keyrow"><span>播放 / 暂停配乐</span><kbd>M</kbd></div>
         <div class="keyrow"><span>暂停 / 继续昼夜</span><kbd>空格</kbd></div>
       </div>
 
@@ -439,6 +524,8 @@ struct Globals {
   lanternColor: vec4f,
   params: vec4f,
   viewport: vec4f,
+  sunSky: vec4f,   // painted sun direction + visibility
+  moonSky: vec4f,  // painted moon direction + visibility
 }
 
 @group(0) @binding(0) var<uniform> G: Globals;
@@ -980,31 +1067,47 @@ struct SkyOut {
   let farP = G.invViewProj * vec4f(skyIn.ndc, 1.0, 1.0);
   let ray = normalize(farP.xyz / farP.w - G.camPos.xyz);
   let y = ray.y;
-  let hy = y + 0.17; // art-directed horizon sits a touch higher like a painted backdrop
+  let hy = y + 0.30; // painted backdrop: horizon sits behind the garden so sun and moon arc across the sky
   let t = G.params.x;
   let L = normalize(G.sunDir.xyz);
   let sd = max(dot(ray, L), 0.0);
   let sunPower = clamp(G.sunDir.w * 0.55, 0.15, 1.4);
+  let sunVis = G.sunSky.w;
+  let moonVis = G.moonSky.w;
+  let sunSky = normalize(G.sunSky.xyz);
+  let moonSky = normalize(G.moonSky.xyz);
+  let sds = max(dot(ray, sunSky), 0.0);
+  let mds = max(dot(ray, moonSky), 0.0);
+  let nightK = clamp(G.skyHorizon.w, 0.0, 1.0);
 
-  let up = clamp(smoothstep(-0.02, 0.78, hy), 0.0, 1.0);
-  var col = mix(G.skyHorizon.rgb, G.skyZenith.rgb, pow(up, 0.72));
+  let up = clamp(smoothstep(-0.02, 0.70, hy), 0.0, 1.0);
+  var col = mix(G.skyHorizon.rgb, G.skyZenith.rgb, pow(up, 0.62));
   let below = smoothstep(-0.01, -0.42, hy);
   col = mix(col, G.fogColor.rgb * 0.62, below);
   let horizonBand = exp(-abs(hy) * 8.0);
   col += G.skyHorizon.rgb * horizonBand * 0.12;
 
-  let glow = pow(sd, 7.0) * 0.22 + pow(sd, 60.0) * 0.35 + pow(sd, 700.0) * 2.4;
-  let disk = smoothstep(0.99945, 0.99978, sd);
-  col += G.sunColor.rgb * (glow * 0.8 + disk * 2.2) * sunPower;
-
+  // ---- stars: a fine field plus a sparser bright layer, hidden by clouds and moon ----
   if (G.skyZenith.w > 0.01) {
-    let suv = ray.xz / (abs(ray.y) + 0.28) * 26.0;
+    let sp = ray.xz / (abs(ray.y) + 0.30);
+    let starFade = smoothstep(0.015, 0.15, hy) * G.skyZenith.w;
+    let suv = sp * 46.0;
     let sg = floor(suv);
     let sf = fract(suv) - 0.5;
     let sh = hash21(sg + vec2f(3.7));
     let off = vec2f(hash21(sg + vec2f(1.3)), hash21(sg + vec2f(8.1))) - 0.5;
-    let star = smoothstep(0.10, 0.015, length(sf - off * 0.55)) * step(0.955, sh) * (0.62 + 0.38 * sin(t * 1.3 + sh * 50.0));
-    col += vec3f(0.72, 0.84, 1.0) * star * G.skyZenith.w * 1.8 * smoothstep(0.02, 0.22, hy);
+    let starA = smoothstep(0.085, 0.012, length(sf - off * 0.5)) * step(0.93, sh) * (0.66 + 0.34 * sin(t * 1.4 + sh * 60.0));
+    let suv2 = sp * 92.0 + vec2f(11.3, 4.7);
+    let sg2 = floor(suv2);
+    let sf2 = fract(suv2) - 0.5;
+    let sh2 = hash21(sg2 + vec2f(5.1, 2.3));
+    let off2 = vec2f(hash21(sg2 + vec2f(6.4, 1.7)), hash21(sg2 + vec2f(2.2, 9.3))) - 0.5;
+    let starB = smoothstep(0.07, 0.008, length(sf2 - off2 * 0.5)) * step(0.955, sh2) * (0.55 + 0.45 * sin(t * 1.9 + sh2 * 90.0));
+    let starTint = mix(vec3f(0.74, 0.84, 1.0), vec3f(1.0, 0.9, 0.74), step(0.86, sh));
+    col += starTint * (starA * 1.6 + starB * 0.9) * starFade;
+    // faint river-of-stars haze
+    let mw = fbm2(sp * vec2f(2.6, 5.2) + vec2f(1.7, 4.2)) * smoothstep(0.004, 0.028, abs(sp.x * 0.64 + sp.y * 0.77 - 0.16));
+    col += vec3f(0.18, 0.25, 0.42) * mw * 0.10 * starFade;
   }
 
   // seam-free azimuth coordinates: travelling around the unit circle in (x,z)
@@ -1013,8 +1116,38 @@ struct SkyOut {
   let c1 = fbm2(cuv * 1.15 + vec2f(3.2, 0.7));
   let c2 = fbm2(cuv * 2.6 + vec2f(-t * 0.01, 1.5));
   let cloudMask = smoothstep(0.5, 0.78, c1 * 0.72 + c2 * 0.38) * smoothstep(0.02, 0.18, hy) * (1.0 - smoothstep(0.55, 0.9, hy));
-  let cloudCol = mix(G.skyHorizon.rgb * 1.12 + vec3f(0.045, 0.032, 0.03), G.sunColor.rgb * 1.05, 0.25 + 0.5 * pow(sd, 2.0));
-  col = mix(col, cloudCol, cloudMask * 0.36);
+  let cloudTint = mix(G.skyHorizon.rgb * 1.12 + vec3f(0.045, 0.032, 0.03), G.sunColor.rgb * 1.05, 0.25 + 0.5 * pow(sd, 2.0));
+  let cloudLit = cloudTint * (0.92 + 0.55 * moonVis * pow(mds, 10.0) + 0.55 * sunVis * pow(sds, 6.0));
+  col = mix(col, cloudLit, cloudMask * mix(0.36, 0.30, nightK));
+
+  // ---- the sun: warm corona in the haze; its crisp disc is composited after the ridges/veil ----
+  let sglow = pow(sds, 9.0) * 0.10 + pow(sds, 64.0) * 0.20;
+  let sunHi = smoothstep(0.08, 0.55, G.sunSky.xyz.y + 0.30);
+  let sunTone = mix(G.sunColor.rgb, vec3f(1.0, 0.86, 0.62), 0.15 + 0.42 * sunHi);
+  col += sunTone * sglow * sunPower * sunVis;
+
+  // ---- the moon: ivory disc with soft maria, limb darkening and a cool halo ----
+  if (moonVis > 0.001) {
+    let mu = normalize(cross(vec3f(0.0, 1.0, 0.0), moonSky));
+    let mv = cross(moonSky, mu);
+    let mxc = dot(ray, moonSky);
+    let mx = dot(ray, mu);
+    let my = dot(ray, mv);
+    let MR = 0.027;
+    let rc = length(vec2f(mx, my)) / MR;
+    let inFront = smoothstep(0.0, 0.05, mxc);
+    let disc = (1.0 - smoothstep(0.955, 1.0, rc)) * inFront;
+    let mp = vec2f(mx, my) / MR;
+    let mAr = fbm2(mp * 2.15 + vec2f(4.1, 1.7));
+    let mAr2 = fbm2(mp * 4.8 + vec2f(-2.3, 5.1));
+    let maria = clamp(smoothstep(0.46, 0.68, mAr) * 0.66 + smoothstep(0.52, 0.76, mAr2) * 0.30, 0.0, 1.0);
+    let limb = 1.0 - 0.32 * smoothstep(0.5, 1.0, rc) * smoothstep(0.5, 1.0, rc);
+    let mShade = (1.0 - 0.44 * maria) * limb;
+    let mCol = vec3f(1.0, 0.955, 0.82) * 1.72 * mShade;
+    let mHalo = pow(mds, 500.0) * 0.28 + pow(mds, 48.0) * 0.11 + pow(mds, 9.0) * 0.035;
+    col += vec3f(0.56, 0.70, 1.0) * mHalo * moonVis;
+    col = mix(col, mCol, disc * moonVis * 0.97);
+  }
 
   // three layered ink-wash ridges
   let ink = mix(G.skyZenith.rgb, vec3f(0.035, 0.065, 0.07), 0.58);
@@ -1032,6 +1165,24 @@ struct SkyOut {
   let veil = fbm2(vec2f(hd.x * 2.2 + hd.y * 1.3 + 3.0, hy * 18.0 - t * 0.03));
   let band = exp(-pow(max(hy - 0.025, 0.0) / 0.055, 2.0)) * smoothstep(0.32, 0.75, veil);
   col = mix(col, G.fogColor.rgb * 1.08, band * 0.55 * (0.45 + 0.55 * G.mistColor.w));
+
+  // ---- the sun: crisp golden-cream disc & warm rim, drawn over the haze so noon never swallows it ----
+  if (sunVis > 0.001) {
+    let su = normalize(cross(vec3f(0.0, 1.0, 0.0), sunSky));
+    let sv = cross(sunSky, su);
+    let sx = dot(ray, su);
+    let sy = dot(ray, sv);
+    let SR = 0.0265;
+    let src = length(vec2f(sx, sy)) / SR;
+    let sFront = smoothstep(0.0, 0.05, dot(ray, sunSky));
+    let sdisc = (1.0 - smoothstep(0.93, 1.0, src)) * sFront;
+    let srim = (1.0 - smoothstep(0.86, 1.42, src)) * sFront * (1.0 - sdisc);
+    let sWarm = mix(G.sunColor.rgb * vec3f(1.28, 0.92, 0.64), vec3f(2.35, 1.56, 0.62), 0.35 + 0.48 * sunHi);
+    let sLimb = smoothstep(0.30, 1.0, src);
+    let sDiscCol = sWarm * clamp(sunPower, 0.55, 1.12) * mix(vec3f(1.24, 1.16, 1.04), vec3f(0.92, 0.80, 0.66), sLimb);
+    col = mix(col, sDiscCol, sdisc * smoothstep(0.0, 0.30, sunVis));
+    col += sunTone * srim * (0.30 + 0.22 * sunHi) * sunPower * sunVis;
+  }
 
   let outc = finalize(col);
   let dither = (hash21(skyIn.clip.xy + vec2f(t * 3.1, t * 1.7)) - 0.5) / 255.0;
@@ -1750,7 +1901,7 @@ function catmull(points, t, closed = false) {
 
 // ---------- camera presets (azimuth/yaw, elevation, distance, target) ----------
 const CAM_PRESETS = {
-  panorama: { yaw: -0.70, pitch: 0.455, dist: 10.35, target: [-0.05, 1.20, 0.00] },
+  panorama: { yaw: -0.70, pitch: 0.365, dist: 11.10, target: [-0.06, 1.30, 0.00] },
   shore: { yaw: -0.52, pitch: 0.27, dist: 7.6, target: [-0.32, 1.48, 0.30] },
   gate: { yaw: -0.42, pitch: 0.30, dist: 6.6, target: [0.42, 1.95, -2.05] },
   cut: { yaw: -0.80, pitch: 0.215, dist: 6.2, target: [-1.08, 1.02, 1.20] },
@@ -3090,7 +3241,7 @@ function buildGardenScene() {
 // ============================================================
 //  03 · Native WebGPU renderer (no libraries, no network)
 // ============================================================
-const GLOBALS_FLOATS = 140;
+const GLOBALS_FLOATS = 148;
 const MAX_RIPPLES = 48;
 const MAX_FISH = 32;
 
@@ -3248,7 +3399,7 @@ async function initGPU(canvas, onProgress = () => {}) {
   gpu.pipes = createPipelines(gpu);
 
   // shared bind group
-  gpu.uniformBuf = device.createBuffer({ label: 'globals', size: 560, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+  gpu.uniformBuf = device.createBuffer({ label: 'globals', size: GLOBALS_FLOATS * 4, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
   gpu.uniformData = new Float32Array(GLOBALS_FLOATS);
   const shadowTex = device.createTexture({ label: 'shadow-2048', size: [2048, 2048], format: 'depth32float', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING });
   gpu.shadowTex = shadowTex;
@@ -3432,7 +3583,10 @@ function writeGlobals(gpu, frame) {
   U[128] = 1.0; U[129] = .62; U[130] = .30; U[131] = env.lanternPower;
   U[132] = t; U[133] = env.dayFrac || 0; U[134] = frame.aspect || 1; U[135] = env.nightMix || 0;
   U[136] = gpu.width; U[137] = gpu.height; U[138] = 1 / gpu.width; U[139] = 1 / gpu.height;
-  gpu.device.queue.writeBuffer(gpu.uniformBuf, 0, U.buffer, 0, 560);
+  const skyS = env.sunSkyDir || [0, -1, 0], skyM = env.moonSkyDir || [0, -1, 0];
+  U[140] = skyS[0]; U[141] = skyS[1]; U[142] = skyS[2]; U[143] = env.sunVis || 0;
+  U[144] = skyM[0]; U[145] = skyM[1]; U[146] = skyM[2]; U[147] = env.moonVis || 0;
+  gpu.device.queue.writeBuffer(gpu.uniformBuf, 0, U.buffer, 0, GLOBALS_FLOATS * 4);
 }
 
 function renderFrame(gpu, frame) {
@@ -3544,6 +3698,585 @@ function renderFrame(gpu, frame) {
 }
 
 // ============================================================
+//  05 · 《莲园牧歌》 — a self-contained pastoral score,
+//  synthesised live from pure tones (no noise sources, no samples, no compressor)
+// ============================================================
+const PastoralMusic = (() => {
+  'use strict';
+  const BEAT = 60 / 64;                 // 64 BPM — slow, unhurried
+  const BEATS_PER_BAR = 4;
+  const BARS = 34;                      // 2 intro + A(8) + A'(8) + B(8) + A''(8)
+  const TOTAL_BEATS = BARS * BEATS_PER_BAR;
+  const DURATION = TOTAL_BEATS * BEAT;  // 127.5 s
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function rng32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // --- voicings (MIDI): bass root, warm pad, ascending harp ---
+  const CHORDS = {
+    'Gadd9': { bass: 43, pad: [55, 62, 67, 69], harp: [43, 50, 55, 62, 67, 71, 74, 79] },
+    'D/F#':  { bass: 42, pad: [54, 57, 62, 69], harp: [42, 50, 57, 62, 66, 69, 74, 78] },
+    'Em7':   { bass: 40, pad: [52, 59, 62, 67], harp: [40, 47, 52, 59, 62, 67, 71, 74] },
+    'Cmaj7': { bass: 48, pad: [48, 55, 59, 64], harp: [48, 55, 59, 64, 67, 71, 74, 79] },
+    'G/B':   { bass: 47, pad: [55, 59, 62, 67], harp: [47, 50, 55, 59, 62, 67, 71, 74] },
+    'Cadd9': { bass: 48, pad: [48, 55, 62, 64], harp: [48, 55, 62, 64, 67, 74, 76, 79] },
+    'Dsus4': { bass: 38, pad: [50, 57, 62, 67], harp: [38, 45, 50, 57, 62, 67, 69, 74] },
+    'D':     { bass: 38, pad: [50, 57, 62, 66], harp: [38, 45, 50, 57, 62, 66, 69, 74] },
+    'Em':    { bass: 40, pad: [52, 59, 64, 67], harp: [40, 47, 52, 59, 64, 67, 71, 76] },
+    'Am7':   { bass: 45, pad: [57, 64, 67, 72], harp: [45, 52, 57, 60, 64, 67, 72, 76] },
+  };
+  const A_PROG = ['Gadd9', 'D/F#', 'Em7', 'Cmaj7', 'G/B', 'Cadd9', ['Dsus4', 'D'], 'Gadd9'];
+  const B_PROG = ['Em', 'Cmaj7', 'G/B', ['Dsus4', 'D'], 'Em', 'Cadd9', 'Am7', ['Dsus4', 'D']];
+  const PROG = ['Gadd9', 'Gadd9', ...A_PROG, ...A_PROG, ...B_PROG, ...A_PROG];
+  const SECTIONS = [
+    { id: 'intro', bar: 0, bars: 2, cn: '序 · 风起草低' },
+    { id: 'A', bar: 2, bars: 8, cn: '一 · 牧笛初响' },
+    { id: 'A2', bar: 10, bars: 8, cn: '二 · 云过原野' },
+    { id: 'B', bar: 18, bars: 8, cn: '三 · 柳岸悠然' },
+    { id: 'A3', bar: 26, bars: 8, cn: '四 · 归笛' },
+  ];
+
+  // --- the singing line (beat offset in phrase, MIDI, duration in beats) ---
+  const PHRASE_A = [
+    [0, 71, 1.5], [1.5, 74, .5], [2, 76, 1], [3, 74, 1],
+    [4, 69, 1], [5, 71, .5], [5.5, 74, .5], [6, 74, 1.8],
+    [8, 76, 1.5], [9.5, 79, .5], [10, 76, 1], [11, 74, 1],
+    [12, 71, 1.5], [13.5, 69, .5], [14, 67, 2],
+    [16, 71, 1], [17, 74, 1], [18, 76, .5], [18.5, 74, .5], [19, 71, 1],
+    [20, 69, 1.5], [21.5, 71, .5], [22, 74, 2],
+    [24, 76, 1], [25, 74, .5], [25.5, 71, .5], [26, 69, 1], [27, 71, 1],
+    [28, 67, 3],
+  ];
+  const PHRASE_A2 = [
+    ...PHRASE_A.slice(0, -1),
+    [28, 67, 1], [29, 69, .5], [29.5, 71, .5], [30, 74, 1.8],
+  ];
+  const PHRASE_A3 = [
+    ...PHRASE_A.slice(0, -1),
+    [28, 67, 1.25], [29.25, 69, .25], [29.5, 71, .5], [30, 69, .5], [30.5, 67, 1.5],
+  ];
+  const PHRASE_B = [
+    [0, 71, 2], [2, 76, 1], [3, 79, 1],
+    [4, 76, 1.5], [5.5, 74, .5], [6, 71, 2],
+    [8, 74, 1], [9, 76, 1], [10, 74, .5], [10.5, 71, .5], [11, 69, 1],
+    [12, 71, 1], [13, 69, 1], [14, 74, 2],
+    [16, 79, 2], [18, 76, 1], [19, 74, 1],
+    [20, 76, 1.5], [21.5, 74, .5], [22, 71, 1], [23, 69, 1],
+    [24, 67, 1], [25, 69, 1], [26, 71, 1], [27, 74, 1],
+    [28, 76, 1], [29, 74, 1], [30, 69, 1.9],
+  ];
+  const FLUTE_PICKUP = [[5.5, 74, .5], [6, 76, 1], [7, 74, .5], [7.5, 71, .5]];
+  const FLUTE_ECHO = [[31, 74, .35], [31.38, 71, .55]];
+
+  function buildScore() {
+    const rng = rng32(0x51a7e5);
+    const R = (a, b) => a + (b - a) * rng();
+    const SC = { pads: [], basses: [], harps: [], bows: [], flutes: [] };
+    const secOf = (bar) => bar < 2 ? 0 : bar < 10 ? 1 : bar < 18 ? 2 : bar < 26 ? 3 : 4;
+    const padLv = [.72, .82, .89, .95, .91];
+    const bassLv = [.72, .82, .88, .94, .90];
+    const harpLv = [.86, .90, .95, 1.0, .96];
+    const accentAt = (b) => {
+      const m = ((b % 4) + 4) % 4;
+      return m < .01 ? 1.0 : Math.abs(m - 2) < .01 ? .94 : .86;
+    };
+    for (let bar = 0; bar < BARS; bar++) {
+      const sec = secOf(bar), prog = PROG[bar], barBeat = bar * 4;
+      const segs = (Array.isArray(prog) ? prog : [prog]).map((name, i, arr) => ({
+        name, beat: barBeat + i * (4 / arr.length), dur: 4 / arr.length,
+      }));
+      for (const sg of segs) {
+        SC.pads.push({ beat: sg.beat, durBeats: sg.dur, notes: CHORDS[sg.name].pad, level: padLv[sec] * (sg.dur < 3 ? .92 : 1), short: sg.dur < 3 });
+        SC.basses.push({ beat: sg.beat, durBeats: sg.dur, midi: CHORDS[sg.name].bass, level: bassLv[sec] * (sg.dur < 3 ? .93 : 1) });
+      }
+      const chordAtSlot = (slot) => {
+        if (!Array.isArray(prog)) return CHORDS[prog];
+        return CHORDS[slot < 4 ? prog[0] : prog[1]];
+      };
+      // ---- harp / guzheng-like plucks ----
+      if (sec === 0) {
+        const ev = bar === 0
+          ? [[0, 0, .80], [1.5, 2, .58], [2.5, 4, .60], [3.5, 5, .52]]
+          : [[0, 0, .80], [1, 1, .55], [2, 3, .60], [2.5, 4, .55], [3, 5, .62], [3.5, 4, .48]];
+        for (const [slot, idx, v] of ev) SC.harps.push({ beat: barBeat + slot, midi: CHORDS[prog].harp[idx], vel: v * harpLv[sec], pan: idx % 2 ? .24 : -.22 });
+      } else if (bar === 33) {
+        const idxs = [0, 1, 2, 3, 4, 5, 6, 5], vs = [.82, .58, .56, .60, .62, .64, .60, .46];
+        for (let s = 0; s < 8; s++) SC.harps.push({ beat: barBeat + s * .5, midi: chordAtSlot(s).harp[idxs[s]], vel: vs[s] * harpLv[sec], pan: idxs[s] % 2 ? .26 : -.22 });
+      } else if (bar === 9 || bar === 17) {
+        const idxs = [0, 2, 4, 5], slots = [0, 1, 2, 3], vs = [.82, .56, .62, .58];
+        for (let k = 0; k < 4; k++) SC.harps.push({ beat: barBeat + slots[k], midi: chordAtSlot(slots[k]).harp[idxs[k]], vel: vs[k] * harpLv[sec], pan: k % 2 ? .24 : -.22 });
+      } else {
+        const pats = {
+          1: { idx: [0, 2, 3, 4, 5, 4, 3, 2], vel: [.80, .50, .52, .56, .64, .48, .44, .40] },
+          2: { idx: [0, 1, 2, 3, 4, 5, 4, 3], vel: [.80, .50, .52, .55, .58, .64, .50, .44] },
+          3: { idx: [0, 2, 3, 4, 5, 4, 3, 2], vel: [.82, .52, .55, .58, .66, .50, .46, .42] },
+          4: { idx: [0, 1, 2, 3, 4, 5, 4, 3], vel: [.82, .52, .54, .56, .60, .66, .52, .46] },
+        }[sec];
+        for (let s = 0; s < 8; s++) {
+          const idx = pats.idx[s];
+          SC.harps.push({ beat: barBeat + s * .5, midi: chordAtSlot(s).harp[idx], vel: pats.vel[s] * harpLv[sec] * R(.96, 1.04), pan: clamp((idx % 2 ? .23 : -.20) + R(-.06, .06), -1, 1) });
+        }
+      }
+    }
+    // ---- melodic phrases ----
+    const addPhrase = (sec, startBar, phrase, level, fluteRule) => {
+      const baseBeat = startBar * 4;
+      let gi = 0;
+      for (const [lb, midi, d] of phrase) {
+        const abs = baseBeat + lb;
+        const vel = level * accentAt(lb) * R(.97, 1.03);
+        SC.bows.push({ beat: abs, durBeats: d, midi, vel, phraseBeat: lb, sec });
+        if (fluteRule && fluteRule(lb, d)) {
+          SC.flutes.push({ beat: abs, durBeats: d, midi, vel: vel * fluteRule.gain, grace: (d >= 1 && (gi % 3 !== 1)) });
+          gi++;
+        }
+      }
+      if (fluteRule && fluteRule.extra) {
+        for (const [lb, midi, d] of fluteRule.extra) {
+          SC.flutes.push({ beat: baseBeat + lb, durBeats: d, midi, vel: level * .60 * accentAt(lb), grace: false });
+        }
+      }
+    };
+    // intro: solo bamboo flute call across the open field
+    for (const [beat, midi, d] of FLUTE_PICKUP) SC.flutes.push({ beat, durBeats: d, midi, vel: .82 * accentAt(beat) * R(.97, 1.03), grace: d >= 1 });
+    const aRule = (lb) => lb >= 16;
+    aRule.gain = .82; aRule.extra = FLUTE_ECHO;
+    const a2Rule = () => true; a2Rule.gain = .91;
+    const bRule = () => true; bRule.gain = .97;
+    const a3Rule = () => true; a3Rule.gain = .95;
+    addPhrase(1, 2, PHRASE_A, .86, aRule);
+    addPhrase(2, 10, PHRASE_A2, .94, a2Rule);
+    addPhrase(3, 18, PHRASE_B, 1.0, bRule);
+    addPhrase(4, 26, PHRASE_A3, .93, a3Rule);
+    for (const k of ['pads', 'basses', 'harps', 'bows', 'flutes']) SC[k].sort((a, b) => a.beat - b.beat);
+    return SC;
+  }
+  const SCORE = buildScore();
+  SCORE.sections = SECTIONS; SCORE.totalBeats = TOTAL_BEATS; SCORE.bars = BARS; SCORE.durationSec = DURATION;
+
+  // ============================================================
+  //  Runtime graph builder — clean, noise-free synthesis
+  //  (works on AudioContext & OfflineAudioContext)
+  // ============================================================
+  function makeRuntime(ctx, options = {}) {
+    const sr = ctx.sampleRate;
+    const offline = !!options.offline;
+    const gains = Object.assign({ pad: 1, harp: 1, bass: 1, bow: 1, flute: 1, wet: 1 }, options.gains || {});
+    let volume = clamp(options.volume == null ? .78 : options.volume, 0, 1);
+    const rnd = rng32(options.seed || 0x2468ace);
+
+    // ---- master chain: instruments → gentle tone shaping → fade → volume → speakers ----
+    const fade = ctx.createGain(); fade.gain.value = offline ? 1 : 0;
+    const masterTone = ctx.createBiquadFilter(); masterTone.type = 'lowpass';
+    masterTone.frequency.value = Math.min(8600, sr * .34); masterTone.Q.value = .3;
+    const outGain = ctx.createGain(); outGain.gain.value = volume;
+    fade.connect(masterTone); masterTone.connect(outGain);
+    outGain.connect(options.destination || ctx.destination);
+    const analyser = ctx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = .8;
+    outGain.connect(analyser);
+
+    const dry = ctx.createGain(); dry.gain.value = 1; dry.connect(fade);
+    const revIn = ctx.createGain(); revIn.gain.value = 1;
+
+    // ---- reverb built purely from damped delay lines (no noise convolution) ----
+    const revOut = ctx.createGain(); revOut.gain.value = .86; revOut.connect(fade);
+    {
+      const rp = ctx.createBiquadFilter(); rp.type = 'highpass'; rp.frequency.value = 190; rp.Q.value = .45;
+      const rl = ctx.createBiquadFilter(); rl.type = 'lowpass'; rl.frequency.value = 4200; rl.Q.value = .35;
+      const pre = ctx.createDelay(.12); pre.delayTime.value = .028;
+      revIn.connect(rp); rp.connect(rl); rl.connect(pre);
+      const combs = [
+        [.0311, .82, 2400, -.80], [.0437, .80, 2150, -.42], [.0569, .78, 1900, .30], [.0701, .76, 1650, .72],
+        [.0337, .82, 2300, .80], [.0461, .80, 2100, .42], [.0533, .78, 1850, -.30], [.0743, .76, 1600, -.72],
+      ];
+      for (const [d, fb, damp, pan] of combs) {
+        const dl = ctx.createDelay(.2); dl.delayTime.value = d;
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = damp; lp.Q.value = .35;
+        const fg = ctx.createGain(); fg.gain.value = fb;
+        pre.connect(dl); dl.connect(lp); lp.connect(fg); fg.connect(dl);
+        const og = ctx.createGain(); og.gain.value = .23; lp.connect(og);
+        const sp = ctx.createStereoPanner(); sp.pan.value = pan; og.connect(sp); sp.connect(revOut);
+      }
+    }
+
+    // ---- a soft valley echo for the flute ----
+    const echoIn = ctx.createGain(); echoIn.gain.value = 1;
+    const echoDelay = ctx.createDelay(1.0); echoDelay.delayTime.value = BEAT * .5;
+    const echoLp = ctx.createBiquadFilter(); echoLp.type = 'lowpass'; echoLp.frequency.value = 1750; echoLp.Q.value = .4;
+    const echoFb = ctx.createGain(); echoFb.gain.value = .25;
+    echoIn.connect(echoDelay); echoDelay.connect(echoLp); echoLp.connect(echoFb); echoFb.connect(echoDelay);
+    const echoOut = ctx.createGain(); echoOut.gain.value = .34; echoLp.connect(echoOut); echoOut.connect(fade);
+
+    // ---- band-limited sine-series waves: mellow, never buzzy ----
+    const waveCache = {};
+    function makeWave(amps) {
+      const key = amps.join(',');
+      if (waveCache[key]) return waveCache[key];
+      const real = new Float32Array(amps.length + 1), imag = new Float32Array(amps.length + 1);
+      for (let i = 0; i < amps.length; i++) imag[i + 1] = amps[i];
+      const w = ctx.createPeriodicWave(real, imag, { disableNormalization: false });
+      waveCache[key] = w; return w;
+    }
+    const W_PAD = makeWave([1, .42, .2, .1, .05, .024, .012]);
+    const W_BOW = makeWave([1, .5, .3, .18, .11, .065, .038, .022, .012]);
+    const W_FLUTE = makeWave([1, .15, .07, .026, .01]);
+    const W_HARP = makeWave([1, .5, .34, .23, .155, .105, .07, .047, .031, .02, .012, .008]);
+
+    const live = [];
+    function track(node, end) { live.push({ n: node, end }); return node; }
+    function prune(before) { for (let i = live.length - 1; i >= 0; i--) if (live[i].end < before) live.splice(i, 1); }
+    function stopAllSources() { for (const it of live) { try { it.n.stop(); } catch (_) {} } live.length = 0; }
+
+    // route a node to the dry bus + reverb send (+ optional echo send), with stereo position
+    function connectPan(node, pan = 0, wet = .3, dryAmt = 1, echoAmt = 0) {
+      const p = ctx.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); node.connect(p);
+      if (dryAmt > 0) { const g = ctx.createGain(); g.gain.value = dryAmt; p.connect(g); g.connect(dry); }
+      if (wet > 0 && gains.wet > 0) { const g = ctx.createGain(); g.gain.value = wet * gains.wet; p.connect(g); g.connect(revIn); }
+      if (echoAmt > 0 && gains.wet > 0) { const g = ctx.createGain(); g.gain.value = echoAmt * gains.wet; p.connect(g); g.connect(echoIn); }
+      return p;
+    }
+
+    // warm chord bed: soft odd/even series, slow attack, very little high end
+    function playPad(t, ev) {
+      const dur = ev.durBeats * BEAT, notes = ev.notes;
+      const atk = ev.short ? .62 : 1.05, rel = ev.short ? 1.15 : 1.7;
+      const grp = ctx.createGain(), base = .94 * ev.level * gains.pad;
+      grp.gain.setValueAtTime(0, t); grp.gain.linearRampToValueAtTime(base, t + atk);
+      const hold = Math.max(t + atk, t + dur - .05);
+      grp.gain.setValueAtTime(base, hold); grp.gain.setTargetAtTime(0, hold, rel / 3.4);
+      const stopAt = hold + rel + .55;
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 110; hp.Q.value = .4;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = .45;
+      lp.frequency.setValueAtTime(620, t);
+      lp.frequency.linearRampToValueAtTime(1040, t + Math.min(1.6, dur * .7));
+      lp.frequency.linearRampToValueAtTime(840, t + dur);
+      hp.connect(lp); lp.connect(grp); connectPan(grp, 0, .46, 1);
+      notes.forEach((m, i) => {
+        const f = mtof(m), voice = ctx.createGain(); voice.gain.value = .085; voice.connect(hp);
+        for (const [det, w] of [[-4.2 + i * .5, .55], [4.0 - i * .4, .45]]) {
+          const o = ctx.createOscillator(); o.setPeriodicWave(W_PAD); o.frequency.value = f; o.detune.value = det + (rnd() - .5) * 1.4;
+          const og = ctx.createGain(); og.gain.value = w; o.connect(og); og.connect(voice); o.start(t); o.stop(stopAt); track(o, stopAt);
+        }
+      });
+    }
+
+    function playBass(t, ev) {
+      const dur = ev.durBeats * BEAT, f = mtof(ev.midi);
+      const grp = ctx.createGain(), peak = .118 * ev.level * gains.bass;
+      grp.gain.setValueAtTime(0, t); grp.gain.linearRampToValueAtTime(peak, t + .24);
+      const hold = t + Math.max(.3, dur - .2); grp.gain.setValueAtTime(peak, hold); grp.gain.setTargetAtTime(0, hold, .28);
+      const stopAt = hold + 1.35;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 290; lp.Q.value = .4;
+      const specs = [['sine', 1, .9], ['triangle', 1, .22], ['sine', 2, .045]];
+      for (const [type, ratio, w] of specs) {
+        const o = ctx.createOscillator(); o.type = type; o.frequency.value = f * ratio;
+        const og = ctx.createGain(); og.gain.value = w; o.connect(og); og.connect(lp); o.start(t); o.stop(stopAt); track(o, stopAt);
+      }
+      lp.connect(grp); connectPan(grp, 0, .14, 1);
+    }
+
+    // plucked silk string — a pure periodic wave whose brightness blooms then settles
+    function playHarp(t, ev) {
+      const f = mtof(ev.midi), dur = 3.3;
+      const peak = .265 * ev.vel * gains.harp * (ev.midi < 48 ? .80 : ev.midi < 56 ? .92 : 1);
+      const grp = ctx.createGain(), stopAt = t + dur + .35;
+      grp.gain.setValueAtTime(0, t); grp.gain.linearRampToValueAtTime(peak, t + .008);
+      grp.gain.setTargetAtTime(peak * .30, t + .015, .20);
+      grp.gain.setTargetAtTime(0, t + .38, ev.midi < 52 ? .95 : ev.midi < 66 ? .74 : .58);
+      grp.gain.setTargetAtTime(0, stopAt - .34, .065);
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = .55;
+      const c0 = 760 + 1350 * ev.vel + Math.min(620, f * .42);
+      lp.frequency.setValueAtTime(c0, t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(430, 390 + ev.vel * 260), t + .44);
+      for (const [w, det] of [[.76, 0], [.28, 3.4]]) {
+        const o = ctx.createOscillator(); o.setPeriodicWave(W_HARP); o.frequency.value = f; o.detune.value = det;
+        const og = ctx.createGain(); og.gain.value = w; o.connect(og); og.connect(lp); o.start(t); o.stop(stopAt); track(o, stopAt);
+      }
+      lp.connect(grp); connectPan(grp, ev.pan, .44, 1);
+    }
+
+    // bowed, horse-head-fiddle-like lead: mellow harmonic series, gentle portamento & vibrato
+    function playBow(t, dur, ev, prevMidi) {
+      const f = mtof(ev.midi), atk = .13, rel = .36;
+      const startF = prevMidi ? mtof(prevMidi) : f * .994, glideT = prevMidi ? .10 : .07;
+      const grp = ctx.createGain(), peak = .27 * ev.vel * gains.bow;
+      grp.gain.setValueAtTime(0, t); grp.gain.linearRampToValueAtTime(peak, t + atk);
+      const hold = t + Math.max(atk + .06, dur - .05); grp.gain.setValueAtTime(peak, hold); grp.gain.setTargetAtTime(0, hold, rel / 3.1);
+      const stopAt = hold + rel + .65;
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 140; hp.Q.value = .3;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = .5;
+      const c1 = 1150 + 320 * ev.vel + Math.min(280, f * .22);
+      lp.frequency.setValueAtTime(950, t);
+      lp.frequency.linearRampToValueAtTime(c1, t + .32);
+      lp.frequency.linearRampToValueAtTime(Math.max(850, c1 * .82), t + Math.min(Math.max(dur, .5), 1.5));
+      hp.connect(lp); lp.connect(grp); connectPan(grp, -.16 + (rnd() - .5) * .05, .52, 1);
+      const lfo = ctx.createOscillator(); lfo.frequency.value = 5.0 + (rnd() - .5) * .5;
+      const vg = ctx.createGain(); vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(5.2, t + .45); vg.gain.setValueAtTime(5.2, hold); vg.gain.linearRampToValueAtTime(0, stopAt);
+      lfo.connect(vg); lfo.start(t); lfo.stop(stopAt); track(lfo, stopAt);
+      for (const [det, w] of [[-4.5, .56], [4.2, .44]]) {
+        const o = ctx.createOscillator(); o.setPeriodicWave(W_BOW);
+        o.frequency.setValueAtTime(startF, t); o.frequency.exponentialRampToValueAtTime(f, t + glideT);
+        o.detune.value = det + (rnd() - .5) * .8; vg.connect(o.detune);
+        const og = ctx.createGain(); og.gain.value = w; o.connect(og); og.connect(hp); o.start(t); o.stop(stopAt); track(o, stopAt);
+      }
+    }
+
+    // bamboo flute: pure singing tone, soft grace-note bends, vibrato & valley echo — no air noise
+    function playFlute(t, dur, ev) {
+      const f = mtof(ev.midi + 12), atk = .065, rel = .22;
+      const grp = ctx.createGain(), peak = .205 * ev.vel * gains.flute;
+      grp.gain.setValueAtTime(0, t); grp.gain.linearRampToValueAtTime(peak, t + atk);
+      const hold = t + Math.max(atk + .05, dur - .04); grp.gain.setValueAtTime(peak, hold); grp.gain.setTargetAtTime(0, hold, rel / 3.1);
+      const stopAt = hold + rel + .6;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(5200, 2800 + f * .85); lp.Q.value = .35;
+      lp.connect(grp); connectPan(grp, .15 + (rnd() - .5) * .06, .58, 1, .46);
+      const lfo = ctx.createOscillator(); lfo.frequency.value = 5.0 + (rnd() - .5) * .5;
+      const vg = ctx.createGain(); vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(6.2, t + .25); vg.gain.setValueAtTime(6.2, hold); vg.gain.linearRampToValueAtTime(0, stopAt);
+      lfo.connect(vg); lfo.start(t); lfo.stop(stopAt); track(lfo, stopAt);
+      for (const [w, det] of [[.82, 0], [.18, 3.2]]) {
+        const o = ctx.createOscillator(); o.setPeriodicWave(W_FLUTE); o.frequency.setValueAtTime(f, t);
+        if (w > .5) {
+          if (ev.grace && dur > .65) {
+            const gf = f * Math.pow(2, 2 / 12);
+            o.frequency.setValueAtTime(gf, t); o.frequency.setValueAtTime(gf, t + .05); o.frequency.exponentialRampToValueAtTime(f, t + .105);
+          } else {
+            o.frequency.setValueAtTime(f * .977, t); o.frequency.exponentialRampToValueAtTime(f, t + .09);
+          }
+        }
+        o.detune.value = det + (rnd() - .5) * 1.0; vg.connect(o.detune);
+        const og = ctx.createGain(); og.gain.value = w; o.connect(og); og.connect(lp); o.start(t); o.stop(stopAt); track(o, stopAt);
+      }
+    }
+
+    // one complete traversal of the score, beginning at `start`
+    function scheduleCycle(start) {
+      const jitter = (amt) => (rnd() - .5) * amt;
+      for (const ev of SCORE.pads) playPad(Math.max(0, start + ev.beat * BEAT + Math.min(0, jitter(.03))), ev);
+      for (const ev of SCORE.basses) playBass(Math.max(0, start + ev.beat * BEAT + jitter(.012)), ev);
+      for (const ev of SCORE.harps) playHarp(Math.max(0, start + ev.beat * BEAT + jitter(.020)), ev);
+      let prev = null;
+      for (const ev of SCORE.bows) {
+        const t = Math.max(0, start + ev.beat * BEAT + jitter(.024)), dur = ev.durBeats * BEAT;
+        const legato = prev && (ev.beat - (prev.beat + prev.durBeats)) < .16 && (ev.beat - (prev.beat + prev.durBeats)) > -.3;
+        playBow(t, dur, ev, legato ? prev.midi : null);
+        prev = ev;
+      }
+      for (const ev of SCORE.flutes) {
+        const t = Math.max(0, start + ev.beat * BEAT + jitter(.028)), dur = ev.durBeats * BEAT;
+        playFlute(t, dur, ev);
+      }
+    }
+
+    // one event from the flattened score (used by the real-time look-ahead scheduler)
+    function playEvent(kind, t, ev, prevMidi) {
+      if (kind === 'pad') playPad(t, ev);
+      else if (kind === 'bass') playBass(t, ev);
+      else if (kind === 'harp') playHarp(t, ev);
+      else if (kind === 'bow') playBow(t, ev.durBeats * BEAT, ev, prevMidi || null);
+      else if (kind === 'flute') playFlute(t, ev.durBeats * BEAT, ev);
+    }
+
+    function setMaster(value, now, time, fromNow = true) {
+      const p = fade.gain; const cur = p.value;
+      try { p.cancelScheduledValues(now); } catch (_) {}
+      if (time <= 0) { p.setValueAtTime(value, now); return; }
+      p.setValueAtTime(fromNow ? cur : 0, now); p.linearRampToValueAtTime(value, now + time);
+    }
+    function setVolume(v) { volume = clamp(v, 0, 1); outGain.gain.setTargetAtTime(volume, ctx.currentTime, .05); }
+    function getLevel() {
+      const arr = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(arr);
+      let sum = 0, peak = 0; for (let i = 0; i < arr.length; i++) { const x = arr[i]; sum += x * x; if (Math.abs(x) > peak) peak = Math.abs(x); }
+      return { rms: Math.sqrt(sum / arr.length), peak };
+    }
+    function snapshot() { return { live: live.length, wind: false, volume, ctxState: ctx.state, currentTime: ctx.currentTime, ksCount: 0, noiseFree: true }; }
+
+    return { fade, outGain, dry, revIn, analyser, echoIn, scheduleCycle, playEvent, stopAllSources, prune, setMaster, setVolume, getLevel, snapshot, get volume() { return volume; } };
+  }
+
+  // ============================================================
+  //  Offline rendering (used for analysis / tests — the live page
+  //  synthesises in real time with a small look-ahead scheduler;
+  //  nothing has to be rendered before the first click)
+  // ============================================================
+  function getOAC() {
+    const OAC = (typeof window !== 'undefined') && (window.OfflineAudioContext || window.webkitOfflineAudioContext);
+    if (!OAC) throw new Error('OfflineAudioContext is not available');
+    return OAC;
+  }
+
+  async function renderOffline(seconds = 20, sampleRate = 44100, options = {}) {
+    const OAC = getOAC(), sr = sampleRate;
+    const total = Math.max(1, Math.ceil(seconds * sr));
+    const o = new OAC(2, total, sr);
+    const rt = makeRuntime(o, { offline: true, destination: o.destination, volume: options.volume == null ? .78 : options.volume, seed: options.seed, gains: options.gains });
+    let t = 0, guard = 0;
+    while (t < seconds && guard++ < 8) { rt.scheduleCycle(t); t += DURATION; }
+    return await o.startRendering();
+  }
+
+  // ------------------------------------------------------------
+  //  Flat, chronological event list; every cycle replays the same
+  //  score. Consecutive bow notes know their predecessor so legato
+  //  portamento survives across the schedule boundaries.
+  // ------------------------------------------------------------
+  const KIND_ORDER = { pad: 0, bass: 1, harp: 2, bow: 3, flute: 4 };
+  const JITTER = { pad: .03, bass: .012, harp: .020, bow: .024, flute: .028 };
+  const EVENTS = (() => {
+    const all = [];
+    const add = (kind, arr) => { for (const ev of arr) all.push({ kind, beat: ev.beat, ev, legMidi: null }); };
+    add('pad', SCORE.pads); add('bass', SCORE.basses); add('harp', SCORE.harps);
+    let prev = null;
+    for (const ev of SCORE.bows) {
+      const gap = prev ? ev.beat - (prev.beat + prev.durBeats) : 99;
+      const leg = prev && gap < .16 && gap > -.3;
+      all.push({ kind: 'bow', beat: ev.beat, ev, legMidi: leg ? prev.midi : null });
+      prev = ev;
+    }
+    add('flute', SCORE.flutes);
+    all.sort((a, b) => a.beat - b.beat || KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
+    return all;
+  })();
+
+  // ============================================================
+  //  Real-time engine — clean pure-tone synthesis, scheduled a few
+  //  seconds ahead on the fly. No noise sources, no samples, no
+  //  compressor, no offline render wait.
+  // ============================================================
+  function create(options = {}) {
+    const AC = (typeof window !== 'undefined') && (window.AudioContext || window.webkitAudioContext);
+    if (!AC) throw new Error('Web Audio API is not available in this browser');
+    const ctx = options.context || new AC({ latencyHint: 'playback' });
+    const LOOKAHEAD = 5.5, TICK = .35;
+    let volume = clamp(options.volume == null ? .78 : options.volume, 0, 1);
+    const rt = makeRuntime(ctx, { volume, seed: options.seed, gains: options.gains });
+    let playing = false, starting = null, token = 0, everStarted = false, interval = 0, pauseTimer = 0, pausePending = false;
+    let baseTime = 0, cursor = 0, cyclesCompleted = 0, cyclesStarted = 0;
+    let js = (((options.seed == null ? 20261221 : options.seed) ^ 0x51a7e5) >>> 0) || 1;
+    function jr() { js ^= js << 13; js >>>= 0; js ^= js >>> 17; js ^= js << 5; js >>>= 0; return js / 4294967296; }
+
+    function tick() {
+      if (!playing || ctx.state !== 'running' || !EVENTS.length) return;
+      const now = ctx.currentTime;
+      if (baseTime + EVENTS[cursor].beat * BEAT < now - .3) {
+        // timers were throttled (hidden tab etc.): continue gracefully from the next unscheduled note
+        baseTime = now + .16 - EVENTS[cursor].beat * BEAT;
+        cyclesStarted = cyclesCompleted + 1;
+      }
+      const horizon = now + LOOKAHEAD;
+      let guard = 0;
+      while (guard++ < 400) {
+        const it = EVENTS[cursor];
+        const nominal = baseTime + it.beat * BEAT;
+        if (nominal >= horizon) break;
+        let jt = (jr() - .5) * JITTER[it.kind];
+        if (it.kind === 'pad') jt = Math.min(0, jt);
+        const t = Math.max(now + .004, nominal + jt);
+        rt.playEvent(it.kind, t, it.ev, it.legMidi);
+        cursor++;
+        if (cursor >= EVENTS.length) { cursor = 0; baseTime += DURATION; cyclesCompleted++; }
+      }
+      rt.prune(now - .8);
+    }
+
+    async function start() {
+      if (starting) return starting;
+      if (playing && ctx.state === 'running') return true;
+      const my = ++token;
+      starting = (async () => {
+        try { if (ctx.state !== 'running') await ctx.resume(); } catch (_) {}
+        if (my !== token) return false;
+        if (ctx.state !== 'running') return false;
+        clearTimeout(pauseTimer);
+        rt.stopAllSources(); rt.prune(Infinity);
+        pausePending = false;
+        const now = ctx.currentTime;
+        baseTime = now + .17; cursor = 0; cyclesCompleted = 0; cyclesStarted = 1;
+        const fadeIn = everStarted ? .9 : 1.85;
+        playing = true; everStarted = true;
+        rt.setMaster(1, now, fadeIn, false);
+        tick();
+        if (interval) clearInterval(interval);
+        interval = setInterval(tick, TICK * 1000);
+        return true;
+      })();
+      try { return await starting; } finally { if (my === token) starting = null; }
+    }
+
+    function stop() {
+      token++; starting = null;
+      if (interval) { clearInterval(interval); interval = 0; }
+      if (!playing) return;
+      playing = false; pausePending = true;
+      const now = ctx.currentTime;
+      rt.setMaster(0, now, .28, true);
+      clearTimeout(pauseTimer);
+      pauseTimer = setTimeout(() => {
+        if (playing) return;
+        rt.stopAllSources(); rt.prune(Infinity);
+        pausePending = false;
+        if (ctx.state === 'running') { try { const p = ctx.suspend(); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+      }, 420);
+    }
+
+    function setVolume(v) { volume = clamp(v, 0, 1); rt.setVolume(volume); }
+
+    function getLevel() {
+      if (!playing) return { rms: 0, peak: 0 };
+      const arr = new Float32Array(rt.analyser.fftSize); rt.analyser.getFloatTimeDomainData(arr);
+      let sum = 0, peak = 0;
+      for (let i = 0; i < arr.length; i++) { const x = arr[i]; sum += x * x; if (Math.abs(x) > peak) peak = Math.abs(x); }
+      return { rms: Math.sqrt(sum / arr.length), peak };
+    }
+
+    function getPosition() {
+      if (!playing) return 0;
+      return (((ctx.currentTime - baseTime) % DURATION) + DURATION) % DURATION;
+    }
+
+    function getState() {
+      const pos = getPosition(), snap = rt.snapshot();
+      return {
+        playing, contextState: ctx.state, sampleRate: ctx.sampleRate, time: ctx.currentTime, volume,
+        loopDuration: DURATION, totalBeats: TOTAL_BEATS, bars: BARS, bpm: 60 / BEAT, position: pos,
+        level: getLevel(),
+        runtime: {
+          live: snap.live, wind: false, ksCount: 0, noiseFree: true, volume, ctxState: ctx.state, currentTime: ctx.currentTime,
+          lookahead: LOOKAHEAD, tick: TICK, events: EVENTS.length, scheduled: cyclesCompleted * EVENTS.length + cursor,
+          cyclesStarted, cyclesCompleted, renderMs: 0, bufferSeconds: 0, rendered: false,
+        },
+      };
+    }
+
+    const runtimeView = {
+      get live() { return rt.snapshot().live; },
+      get wind() { return false; },
+      get ksCount() { return 0; },
+      get noiseFree() { return true; },
+      get volume() { return volume; },
+      get ctxState() { return ctx.state; },
+      get currentTime() { return ctx.currentTime; },
+      get lookahead() { return LOOKAHEAD; },
+      get tick() { return TICK; },
+      get scheduled() { return cyclesCompleted * EVENTS.length + cursor; },
+      get cyclesCompleted() { return cyclesCompleted; },
+      get cyclesStarted() { return cyclesStarted; },
+    };
+    return { start, stop, setVolume, getState, ctx, runtime: runtimeView, score: SCORE };
+  }
+
+  return { BEAT, BARS, TOTAL_BEATS, DURATION, SECTIONS, CHORDS, SCORE, EVENTS, create, renderOffline };
+})();
+
+// ============================================================
 //  04 · Living simulation, camera, light schedule & interface
 // ============================================================
 const SHICHEN = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
@@ -3565,11 +4298,11 @@ const ICON_PLAY = '<path d="M8 5.2v13.6L19 12Z"/>';
 const ENV_RAW = [
   { h: 0.0, zen: '#08131f', hor: '#182b3a', sun: '#a7c1f0', sunI: .30, amb: '#708db8', ambI: .42, gnd: '#222b2d', fog: '#213744', fogD: .011, mist: '#91a9bc', mistS: .58, exp: 1.22, stars: .90, night: 1.0, lamp: 1.55, shadow: .62 },
   { h: 4.6, zen: '#243a55', hor: '#b78e8b', sun: '#ffb58c', sunI: .55, amb: '#99a8c0', ambI: .54, gnd: '#3a3b38', fog: '#b6a3a4', fogD: .018, mist: '#c5bcc2', mistS: .72, exp: 1.10, stars: .30, night: .72, lamp: 1.30, shadow: .60 },
-  { h: 5.8, zen: '#6f8fa9', hor: '#efba9c', sun: '#ffc294', sunI: 1.85, amb: '#b7c0cb', ambI: .74, gnd: '#5c5c54', fog: '#e7ccba', fogD: .021, mist: '#e6d4ca', mistS: .95, exp: 1.04, stars: 0, night: .24, lamp: .78, shadow: .80 },
-  { h: 7.1, zen: '#7ba0b8', hor: '#f2d4bc', sun: '#ffd2a4', sunI: 2.62, amb: '#aac3d2', ambI: .94, gnd: '#62675b', fog: '#e5d8c7', fogD: .017, mist: '#e1e9e4', mistS: .90, exp: 1.01, stars: 0, night: .05, lamp: .45, shadow: .86 },
-  { h: 12.0, zen: '#4f8ebf', hor: '#c9dfe7', sun: '#fff0d6', sunI: 3.05, amb: '#a8c8e0', ambI: 1.02, gnd: '#66705e', fog: '#cfdee2', fogD: .007, mist: '#e4ece9', mistS: .28, exp: .93, stars: 0, night: 0, lamp: 0, shadow: .95 },
-  { h: 16.4, zen: '#5b92b8', hor: '#efd8b1', sun: '#ffd39c', sunI: 2.82, amb: '#b8c7cc', ambI: .92, gnd: '#6b6654', fog: '#e6d7bd', fogD: .009, mist: '#e8e0d0', mistS: .34, exp: .97, stars: 0, night: 0, lamp: .05, shadow: .90 },
-  { h: 18.2, zen: '#4f658a', hor: '#f29d78', sun: '#ff9d6b', sunI: 1.92, amb: '#b29ca6', ambI: .68, gnd: '#524c48', fog: '#dda68f', fogD: .015, mist: '#e6b9a2', mistS: .56, exp: 1.03, stars: .05, night: .30, lamp: .85, shadow: .75 },
+  { h: 5.8, zen: '#5b86ae', hor: '#f2b998', sun: '#ffc294', sunI: 1.85, amb: '#b7c0cb', ambI: .74, gnd: '#5c5c54', fog: '#e7ccba', fogD: .021, mist: '#e6d4ca', mistS: .95, exp: 1.04, stars: 0, night: .24, lamp: .78, shadow: .80 },
+  { h: 7.1, zen: '#568ab6', hor: '#f3cfb2', sun: '#ffd2a4', sunI: 2.62, amb: '#aac3d2', ambI: .94, gnd: '#62675b', fog: '#e5d8c7', fogD: .017, mist: '#e1e9e4', mistS: .90, exp: 1.01, stars: 0, night: .05, lamp: .45, shadow: .86 },
+  { h: 12.0, zen: '#2d73b4', hor: '#a6d0ea', sun: '#fff0d6', sunI: 3.05, amb: '#a8c8e0', ambI: 1.02, gnd: '#66705e', fog: '#bdd8e8', fogD: .006, mist: '#e4ece9', mistS: .22, exp: .93, stars: 0, night: 0, lamp: 0, shadow: .95 },
+  { h: 16.4, zen: '#4a86b6', hor: '#f1d6aa', sun: '#ffd39c', sunI: 2.82, amb: '#b8c7cc', ambI: .92, gnd: '#6b6654', fog: '#e6d7bd', fogD: .009, mist: '#e8e0d0', mistS: .34, exp: .97, stars: 0, night: 0, lamp: .05, shadow: .90 },
+  { h: 18.2, zen: '#4a5d88', hor: '#f39a72', sun: '#ff9d6b', sunI: 1.92, amb: '#b29ca6', ambI: .68, gnd: '#524c48', fog: '#dda68f', fogD: .015, mist: '#e6b9a2', mistS: .56, exp: 1.03, stars: .05, night: .30, lamp: .85, shadow: .75 },
   { h: 19.5, zen: '#1d2d4d', hor: '#8e5f79', sun: '#ff9a75', sunI: .62, amb: '#7e86ab', ambI: .50, gnd: '#2e3139', fog: '#695d76', fogD: .014, mist: '#8d8ca8', mistS: .52, exp: 1.12, stars: .42, night: .76, lamp: 1.35, shadow: .55 },
   { h: 21.2, zen: '#081522', hor: '#17293b', sun: '#b1c5f0', sunI: .32, amb: '#7892bd', ambI: .42, gnd: '#232c2d', fog: '#1f3442', fogD: .011, mist: '#90a9bd', mistS: .58, exp: 1.21, stars: .92, night: 1.0, lamp: 1.55, shadow: .62 },
   { h: 24.0, zen: '#08131f', hor: '#182b3a', sun: '#a7c1f0', sunI: .30, amb: '#708db8', ambI: .42, gnd: '#222b2d', fog: '#213744', fogD: .011, mist: '#91a9bc', mistS: .58, exp: 1.22, stars: .90, night: 1.0, lamp: 1.55, shadow: .62 },
@@ -3579,13 +4312,48 @@ const ENV_KEYS = ENV_RAW.map((k) => ({
   ambientGround: hex(k.gnd), fogColor: hex(k.fog), mistColor: hex(k.mist),
   sunI: k.sunI * .92, ambI: k.ambI * .92, fogD: k.fogD * .72, mistS: k.mistS * .82, exp: k.exp * .80, stars: k.stars, night: k.night, lamp: k.lamp, shadow: k.shadow,
 }));
-const MOON_DIR = V3.norm([-.42, .60, .68]);
-function sunDirectionAt(hour, nightMix) {
-  const dt = clamp((hour - 6) / 12, 0, 1);
-  const elev = Math.sin(Math.PI * dt) * .95;
-  const az = lerp(2.42, .82, dt);
-  const d = V3.norm([Math.cos(elev) * Math.cos(az), Math.max(.10, Math.sin(elev)), Math.cos(elev) * Math.sin(az)]);
-  return V3.norm(V3.lerp(d, MOON_DIR, smoothstep(.28, .82, nightMix)));
+// ---- sun & moon journeys across the painted sky backdrop ----
+const SKY_SHIFT = 0.30;          // must match `hy = y + 0.30` in fsSky
+// Horizontal heading in our (cos h, ·, sin h) convention that the panorama camera faces.
+// (The camera sits at target + dist·(sin yaw, ·, cos yaw), so heading = -yaw - π/2.)
+const SKY_AZ = -CAM_PRESETS.panorama.yaw - Math.PI / 2;
+const SUNRISE_HOUR = 5.7, SUNSET_HOUR = 19.0;
+const MOONRISE_HOUR = 18.6, MOONSET_HOUR = 24 + 5.8;
+const DAY_JUMP_HOUR = 7.4, NIGHT_JUMP_HOUR = 22.0;
+const SUN_ARC = { az: SKY_AZ + .05, sweep: 1.04, base: .045, peak: .120 };
+const MOON_ARC = { az: SKY_AZ + .04, sweep: 1.08, base: .055, peak: .115 };
+function skyDirFromArc(azOff, hy) {
+  // mirrored art-directed arc: painted elevation is compressed into the visible sky band
+  const yr = hy - SKY_SHIFT, ce = Math.cos(yr);
+  return V3.norm([ce * Math.cos(azOff), Math.sin(yr), ce * Math.sin(azOff)]);
+}
+function lightDirFromArc(azOff, elev) {
+  return V3.norm([Math.cos(elev) * Math.cos(azOff), Math.sin(elev), Math.cos(elev) * Math.sin(azOff)]);
+}
+function celestialState(hour) {
+  const h = ((hour % 24) + 24) % 24;
+  // The sun rises in the east (right) at dawn, peaks beside the pavilion, and sets in the west (left).
+  const uS = (h - SUNRISE_HOUR) / (SUNSET_HOUR - SUNRISE_HOUR);
+  const sIn = clamp(uS, 0, 1);
+  const sunVis = smoothstep(0, .055, uS) * (1 - smoothstep(.945, 1, uS));
+  const sArc = Math.pow(Math.max(0, Math.sin(Math.PI * sIn)), .9);
+  const sOff = SUN_ARC.az + (.5 - sIn) * SUN_ARC.sweep;
+  const sunSky = skyDirFromArc(sOff, SUN_ARC.base + SUN_ARC.peak * sArc);
+  const sElev = Math.max(.12, Math.pow(Math.sin(Math.PI * sIn), 1.25) * .92);
+  // Keep the diorama's near side gently lit: the key light follows the same east→west
+  // swing but comes from behind the viewer's shoulder rather than back-lighting every facade.
+  const sunLight = lightDirFromArc(SUN_ARC.az + Math.PI + (.5 - sIn) * 1.24, sElev);
+  // The moon keeps its own east-to-west watch through the night (18:36 → 05:48 next day).
+  const hm = h < 12 ? h + 24 : h;
+  const uM = (hm - MOONRISE_HOUR) / (MOONSET_HOUR - MOONRISE_HOUR);
+  const mIn = clamp(uM, 0, 1);
+  const moonVis = smoothstep(0, .06, uM) * (1 - smoothstep(.94, 1, uM));
+  const mArc = Math.pow(Math.max(0, Math.sin(Math.PI * mIn)), .9);
+  const mOff = MOON_ARC.az + (.5 - mIn) * MOON_ARC.sweep;
+  const moonSky = skyDirFromArc(mOff, MOON_ARC.base + MOON_ARC.peak * mArc);
+  const mElev = Math.max(.22, Math.sin(Math.PI * mIn) * .76 + .06);
+  const moonLight = lightDirFromArc(MOON_ARC.az + Math.PI + (.5 - mIn) * 1.20, mElev);
+  return { sunSky, sunVis, sunLight, moonSky, moonVis, moonLight, uS, uM, sIn, mIn };
 }
 function sampleEnv(hour) {
   const h = ((hour % 24) + 24) % 24;
@@ -3601,7 +4369,12 @@ function sampleEnv(hour) {
     ambientSky: V3.lerp(a.ambientSky, b.ambientSky, t), ambientGround: V3.lerp(a.ambientGround, b.ambientGround, t),
     fogColor: V3.lerp(a.fogColor, b.fogColor, t), mistColor: V3.lerp(a.mistColor, b.mistColor, t),
   };
-  env.sunDir = sunDirectionAt(h, env.nightMix);
+  const cel = celestialState(h);
+  const moonMix = smoothstep(.30, .78, env.nightMix);
+  env.sunDir = V3.norm(V3.lerp(cel.sunLight, cel.moonLight, moonMix));
+  env.sunSkyDir = cel.sunSky; env.sunVis = cel.sunVis;
+  env.moonSkyDir = cel.moonSky; env.moonVis = cel.moonVis;
+  env.sunPhase = cel.uS; env.moonPhase = cel.uM;
   env.dayFrac = h / 24;
   return env;
 }
@@ -3818,12 +4591,13 @@ async function boot() {
   const setLoadingText = (txt) => { if (loadingText) loadingText.textContent = txt; };
   let gpu = null, running = false, firstFrameShown = false;
   const state = {
-    hour: 6.85, dayAuto: false, boatAuto: true, boatT: 1.0, tour: false, view: 'panorama',
+    hour: DAY_JUMP_HOUR, dayAuto: false, boatAuto: true, boatT: 1.0, tour: false, view: 'panorama',
     time: 0, w: window.innerWidth, h: window.innerHeight, aspect: 1, dpr: 1,
     cam: null, goal: null, invVP: null, vp: null,
     feedActive: false, feedTimer: 11, feedCooldown: 16, feedPos: [-.35, .95],
     wakeAcc: 0, ambientAcc: .4, hintTouched: false, drawerOpen: false,
     fps: 0, frameMs: 0, fishCount: FISH_COUNT,
+    musicOn: false, musicVolume: .78,
   };
   const p0 = CAM_PRESETS.panorama;
   state.cam = { yaw: p0.yaw, pitch: p0.pitch, dist: p0.dist, target: p0.target.slice() };
@@ -3955,7 +4729,93 @@ async function boot() {
     const range = $('dayRange');
     if (range && (force || document.activeElement !== range)) range.value = String(state.hour);
     document.querySelectorAll('.time-range').forEach((el) => { if (force || document.activeElement !== el) el.value = String(state.hour); });
+    syncSkyMode();
   }
+  function syncSkyMode() {
+    const isDay = state.hour >= SUNRISE_HOUR && state.hour < SUNSET_HOUR;
+    document.querySelectorAll('.sky-btn').forEach((b) => {
+      const on = (b.dataset.sky === 'day') === isDay;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setSkyMode(mode) {
+    const night = mode === 'night';
+    setHour(night ? NIGHT_JUMP_HOUR : DAY_JUMP_HOUR, true);
+    showToast(night ? '月出东墙，灯火次第亮起。' : '日上柳梢，晴光洒满方寸。', 1900);
+    touchHint();
+  }
+
+  // ---------- 《莲园牧歌》 · live-synthesised Web Audio score ----------
+  let music = null, musicPending = false, musicArmed = true;
+  const btnMusic = $('btnMusic'), musicStateText = $('musicStateText'), musicPlayMini = $('musicPlayMini');
+  const musicPlayMiniIcon = $('musicPlayMiniIcon'), musicVolume = $('musicVolume'), musicVolumeLabel = $('musicVolumeLabel');
+  function ensureMusic() {
+    if (music) return music;
+    try { music = PastoralMusic.create({ volume: state.musicVolume }); return music; }
+    catch (err) { console.warn('[lianyuan] music unavailable', err); return null; }
+  }
+  function syncMusicUI(pending) {
+    if (typeof pending === 'boolean') musicPending = pending;
+    const on = !!(music && music.getState().playing);
+    state.musicOn = on;
+    if (btnMusic) {
+      btnMusic.classList.toggle('playing', on);
+      btnMusic.classList.toggle('pending', !on && musicPending);
+      btnMusic.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btnMusic.setAttribute('aria-label', on ? '暂停配乐《莲园牧歌》' : musicPending ? '正在唤醒配乐《莲园牧歌》' : '播放配乐《莲园牧歌》');
+      btnMusic.title = on ? '暂停配乐《莲园牧歌》（M）' : '播放配乐《莲园牧歌》（M）';
+    }
+    if (musicPlayMini) { musicPlayMini.setAttribute('aria-pressed', on ? 'true' : 'false'); musicPlayMini.setAttribute('aria-label', on ? '暂停配乐《莲园牧歌》' : '播放配乐《莲园牧歌》'); }
+    if (musicPlayMiniIcon) musicPlayMiniIcon.innerHTML = (on || musicPending) ? ICON_PAUSE : ICON_PLAY;
+    if (musicStateText) musicStateText.textContent = on ? '正在奏响 · 风过草低' : musicPending ? '循声而来…' : '未启 · 轻触即闻';
+  }
+  function detachMusicAuto() {
+    if (!musicArmed) return;
+    musicArmed = false;
+    window.removeEventListener('click', onFirstGesture, true);
+    window.removeEventListener('keydown', onFirstGesture, true);
+  }
+  async function startMusic(announce = true) {
+    detachMusicAuto();
+    if (musicPending) return;
+    const m = ensureMusic();
+    if (!m) { showToast('这方天地暂未能响起配乐。', 2200); return; }
+    musicPending = true; syncMusicUI(true);
+    let ok = false;
+    try { ok = await m.start(); } catch (err) { console.warn('[lianyuan] music', err); ok = false; }
+    musicPending = false; syncMusicUI();
+    if (ok) { touchHint(); if (announce) showToast('风过草低，《莲园牧歌》缓缓响起。', 2600); }
+  }
+  function stopMusic(announce = true) {
+    detachMusicAuto();
+    if (music) music.stop();
+    musicPending = false; syncMusicUI();
+    if (announce) showToast('牧歌暂歇，风仍在吹。', 1800);
+  }
+  function toggleMusic(announce = true) {
+    if (musicPending) return;
+    if (music && music.getState().playing) stopMusic(announce); else startMusic(announce);
+  }
+  function setMusicVolume(v) {
+    const pct = Math.round(clamp(Number(v) || 0, 0, 100));
+    state.musicVolume = pct / 100;
+    if (musicVolume) { musicVolume.value = String(pct); musicVolume.style.setProperty('--p', pct + '%'); }
+    setText(musicVolumeLabel, String(pct));
+    if (music) music.setVolume(state.musicVolume);
+  }
+  function onFirstGesture(e) {
+    if (!musicArmed) return;
+    const t = e.target;
+    if (t && t.closest && t.closest('#btnMusic,#musicPlayMini')) { detachMusicAuto(); return; }
+    if (e.type === 'keydown') {
+      // the music shortcut is handled by the bubble-phase key handler
+      if (e.key === 'm' || e.key === 'M' || e.key === 'Tab' || e.ctrlKey || e.metaKey || e.altKey) return;
+    }
+    startMusic(true);
+  }
+  window.addEventListener('click', onFirstGesture, true);
+  window.addEventListener('keydown', onFirstGesture, true);
 
   // ---------- button icons / icons state ----------
   function syncPlayIcons() {
@@ -3993,10 +4853,18 @@ async function boot() {
   const boatRange = $('boatRange'); if (boatRange) boatRange.addEventListener('input', () => { state.boatT = clamp(parseFloat(boatRange.value) || 0, 0, BOAT_TOTAL - .001); state.boatAuto = false; syncPlayIcons(); touchHint(); });
   const dayRange = $('dayRange'); if (dayRange) dayRange.addEventListener('input', () => setHour(parseFloat(dayRange.value) || 0, true));
   document.querySelectorAll('.time-range').forEach((el) => el.addEventListener('input', () => setHour(parseFloat(el.value) || 0, true)));
+  document.querySelectorAll('.sky-btn').forEach((b) => b.addEventListener('click', () => setSkyMode(b.dataset.sky)));
+  if (btnMusic) btnMusic.addEventListener('click', (e) => { e.stopPropagation(); toggleMusic(true); });
+  if (musicPlayMini) musicPlayMini.addEventListener('click', (e) => { e.stopPropagation(); toggleMusic(true); });
+  if (musicVolume) musicVolume.addEventListener('input', () => setMusicVolume(parseFloat(musicVolume.value) || 0));
 
   window.addEventListener('keydown', (e) => {
     const tag = (e.target && e.target.tagName) || '';
     if (e.key === 'Escape') { if (state.drawerOpen) setDrawer(false); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'd' || e.key === 'D') { setSkyMode('day'); return; }
+    if (e.key === 'n' || e.key === 'N') { setSkyMode('night'); return; }
+    if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleMusic(true); return; }
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON') return;
     if (e.key >= '1' && e.key <= '4') { setPreset(VIEW_ORDER[parseInt(e.key, 10) - 1]); return; }
     if (e.code === 'Space') { e.preventDefault(); state.dayAuto = !state.dayAuto; syncPlayIcons(); touchHint(); }
@@ -4095,7 +4963,7 @@ async function boot() {
   }
   let fpsAccum = 0, fpsFrames = 0, uiAccum = 0;
 
-  syncTimeUI(true); syncPlayIcons();
+  syncTimeUI(true); syncPlayIcons(); setMusicVolume(state.musicVolume * 100); syncMusicUI(false);
 
   // ---------- frame loop ----------
   let lastTs = 0;
@@ -4235,6 +5103,9 @@ async function boot() {
   dbg.routeDist = (x, z) => Math.sqrt(scene.route.distSq(x, z));
   dbg.bridgeClear = (x, z) => bridgeClearance(x, z);
   dbg.setHour = (h) => setHour(h, true);
+  dbg.setSky = (mode) => setSkyMode(mode);
+  dbg.envAt = (h) => sampleEnv(h);
+  dbg.celestialAt = (h) => celestialState(h);
   dbg.setView = (id) => setPreset(id);
   dbg.setTour = (on) => setTour(on);
   dbg.feed = () => triggerFeed(true);
@@ -4244,6 +5115,13 @@ async function boot() {
   dbg.setDayAuto = (on) => { state.dayAuto = !!on; syncPlayIcons(); };
   dbg.openDrawer = (open) => setDrawer(!!open);
   dbg.rippleTest = () => rippleTap(state.w / 2, state.h / 2);
+  dbg.startMusic = (announce = false) => startMusic(announce);
+  dbg.stopMusic = (announce = false) => stopMusic(announce);
+  dbg.toggleMusic = (announce = false) => toggleMusic(announce);
+  dbg.getMusicState = () => music ? Object.assign({ pending: musicPending }, music.getState()) : { playing: false, pending: musicPending, contextState: 'none', loopDuration: PastoralMusic.DURATION };
+  dbg.setMusicVolume = (v) => setMusicVolume(Number(v));
+  dbg.renderMusic = (seconds, sampleRate = 44100, options = {}) => PastoralMusic.renderOffline(seconds, sampleRate, options);
+  dbg.musicScore = PastoralMusic.SCORE;
   dbg.getCounts = () => Object.assign({}, scene.counts, { fish: FISH_COUNT, gpuErrors: gpu.errors.slice() });
   dbg.screenXY = (x, y, z) => {
     if (!state.vp) return null; const p = M4.applyPoint(state.vp, [x, y, z]); const w = state.vp[3] * x + state.vp[7] * y + state.vp[11] * z + state.vp[15];

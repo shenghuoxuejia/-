@@ -1,0 +1,1 @@
+new Promise(r=>{document.getElementById('btnMusic').click();setTimeout(()=>{try{const s=__lianyuan.getMusicState();r(JSON.stringify({playing:s.playing,ctx:s.contextState,vol:s.volume,rt:s.runtime,lvl:s.level,pos:+s.position.toFixed(2)}))}catch(e){r('ERR '+e.message)}},3500)})

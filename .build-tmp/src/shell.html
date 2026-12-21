@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1714">
+<meta name="description" content="方寸莲园——以原生 WebGPU 与 WGSL 绘制的青玉切片中式古典园林微缩场景。">
+<title>方寸莲园 · 青玉池水里的中式园林</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="gpu" aria-label="方寸莲园三维场景：可拖动旋转视角，轻点水面泛起涟漪"></canvas>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="brand">
+    <div class="brand-kicker"><span class="dot"></span><span>微缩山水 · 青玉切片</span><span class="en">NATIVE WEBGPU</span></div>
+    <div class="brand-title-row">
+      <h1>方寸莲园</h1>
+      <span class="seal" aria-hidden="true">观<br>物</span>
+    </div>
+    <p class="brand-sub">一方青玉，半亩荷风；柳荫舟行，咫尺山林。</p>
+  </header>
+
+  <div class="top-actions" role="toolbar" aria-label="场景操作">
+    <button id="btnTour" class="pill-btn" type="button" aria-label="自动巡游" aria-pressed="false" title="让镜头缓缓环绕园林">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.2v4.3h-4.3"/><circle cx="12" cy="12" r="2.2"/></svg>
+      <span>自动巡游</span>
+    </button>
+    <button id="btnFeed" class="pill-btn" type="button" aria-label="投食" title="撒一把鱼食，招来锦鲤">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12c2.6-3.4 6.2-4.8 9.8-4.8 2.7 0 5 1.1 6.5 3.1-1.3 2.8-3.8 5-7.1 5-3.4 0-6.5-1.2-9.2-3.3Z"/><path d="m19.8 10.3 2.2-2.4v8.2l-2.2-2.4"/><circle cx="8.2" cy="11.1" r=".55" fill="currentColor" stroke="none"/></svg>
+      <span>投食</span>
+    </button>
+    <button id="btnMusic" class="pill-btn music-btn" type="button" aria-label="播放配乐《莲园牧歌》" aria-pressed="false" title="播放配乐《莲园牧歌》（M）">
+      <svg class="music-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 17.4V6.1l9.2-2v11.1"/><ellipse cx="6.9" cy="17.5" rx="2.35" ry="1.9"/><ellipse cx="16.1" cy="15.3" rx="2.35" ry="1.9"/><path d="M9.2 9.2l9.2-2"/></svg>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music-label">牧歌</span>
+    </button>
+    <button id="btnInfo" class="pill-btn accent" type="button" aria-label="园志" aria-expanded="false" aria-controls="infoPanel" title="展开园志与地质层次">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.2c2.8-.7 5.3-.4 7.5 1 2.2-1.4 4.7-1.7 7.5-1v13.2c-2.8-.7-5.3-.4-7.5 1-2.2-1.4-4.7-1.7-7.5-1Z"/><path d="M12 6.2v13.2"/><path d="M7.2 9.2c1.2-.1 2.3.1 3.2.6M7.2 12.5c1.2-.1 2.3.1 3.2.6M13.6 9.8c.9-.5 2-.7 3.2-.6M13.6 13.1c.9-.5 2-.7 3.2-.6"/></svg>
+      <span>园志</span>
+    </button>
+  </div>
+
+  <div class="gesture-hint" id="hint">拖动旋转 · 滚轮缩放 · 轻点水面生涟漪</div>
+
+  <aside class="card schedule-card" aria-label="舟行日程">
+    <div class="card-head">
+      <div>
+        <span class="eyebrow">舟行日程 · DAY ITINERARY</span>
+        <h2 id="stageName">靠岸</h2>
+      </div>
+      <button id="boatPlay" class="round-btn" type="button" aria-label="暂停舟行" title="暂停 / 继续舟行">
+        <svg id="boatPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+    </div>
+    <div class="stage-row" id="stageRow" role="group" aria-label="跳到日程阶段">
+      <button class="stage-chip" type="button" data-stage="dock">靠岸</button>
+      <button class="stage-chip" type="button" data-stage="launch">启航</button>
+      <button class="stage-chip" type="button" data-stage="bridge">穿桥</button>
+      <button class="stage-chip" type="button" data-stage="tour">绕池</button>
+      <button class="stage-chip" type="button" data-stage="return">返岸</button>
+    </div>
+    <div class="timeline">
+      <input id="boatRange" class="range" type="range" min="0" max="64" step="0.02" value="0" aria-label="舟行日程时间轴">
+      <div class="ticks" aria-hidden="true"><i style="left:9.375%"></i><i style="left:20.3125%"></i><i style="left:35.9375%"></i><i style="left:65.625%"></i><i style="left:90.625%"></i></div>
+    </div>
+    <div class="schedule-foot"><span id="boatTime">00:00 / 01:04</span><b id="boatMood">泊岸 · 柳影入舟</b></div>
+  </aside>
+
+  <nav class="view-dock" aria-label="观景机位">
+    <button class="view-btn active" type="button" data-view="panorama"><span class="idx">01</span>全景</button>
+    <button class="view-btn" type="button" data-view="shore"><span class="idx">02</span>临水</button>
+    <button class="view-btn" type="button" data-view="gate"><span class="idx">03</span>月门</button>
+    <button class="view-btn" type="button" data-view="cut"><span class="idx">04</span>切面</button>
+  </nav>
+
+  <aside class="card time-card" aria-label="晨昏流转">
+    <div class="card-head">
+      <div>
+        <span class="eyebrow">晨昏流转 · SUN &amp; MOON</span>
+        <h2 id="timeCN">辰时 · 晨雾</h2>
+      </div>
+      <button id="dayPlay" class="round-btn" type="button" aria-label="开启昼夜流转" title="开启 / 暂停昼夜流转">
+        <svg id="dayPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg>
+      </button>
+    </div>
+    <div class="time-readout"><span class="hhmm" id="timeHHMM">07:24</span><span class="meta" id="lightMeta">晨雾初开</span></div>
+    <input id="dayRange" class="range warm" type="range" min="0" max="24" step="0.02" value="7.4" aria-label="十二时辰日晷">
+    <div class="time-marks" aria-hidden="true"><span>子夜</span><span>卯时</span><span>午时</span><span>酉时</span><span>子夜</span></div>
+    <div class="sky-modes" role="group" aria-label="昼夜切换">
+      <button class="sky-btn" type="button" data-sky="day" aria-pressed="false" title="切到白昼（D）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+        <span>白昼</span>
+      </button>
+      <button class="sky-btn" type="button" data-sky="night" aria-pressed="true" title="切到月夜（N）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+        <span>月夜</span>
+      </button>
+    </div>
+  </aside>
+
+  <aside id="infoPanel" class="info-panel" aria-label="园志" aria-hidden="true">
+    <div class="info-head">
+      <div>
+        <span class="eyebrow">FIELD NOTES · 园志</span>
+        <h2 class="info-title">方寸手记</h2>
+      </div>
+      <button id="infoClose" class="round-btn" type="button" aria-label="合上园志" title="合上园志">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="info-body">
+      <p>把一座江南园林裁成五尺见方的青玉切片：左前是池，右后是岸。三孔石桥斜斜一卧，便把水面分作柳影与荷风；柳条垂进雾里，乌篷船摇过桥洞，一尾锦鲤恰好转过莲叶背面。白昼里，太阳自东边柳梢升起、向西檐缓缓落下；入夜则换成一轮素月，沿同一片天幕走过长夜。</p>
+
+      <h3>园中清音 · PASTORAL AIR</h3>
+      <div class="music-panel">
+        <div class="music-panel-head">
+          <div class="music-title"><b>莲园牧歌</b><em id="musicStateText">未启 · 轻触即闻</em></div>
+          <button id="musicPlayMini" class="round-btn" type="button" aria-label="播放配乐《莲园牧歌》" aria-pressed="false" title="播放 / 暂停配乐（M）">
+            <svg id="musicPlayMiniIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg>
+          </button>
+        </div>
+<p class="music-desc">以 Web Audio 纯音合成的五声牧歌：清亮的笛音如风过草浪，筝弦轻拨如露落草叶，低回的长弓弦音揉着草原长调，如见风吹草低、云过原野。约两分零八秒一循环，可随时静听。</p>
+        <div class="music-phases" aria-hidden="true"><span>序·风起</span><span>一·牧笛</span><span>二·云野</span><span>三·柳岸</span><span>四·归笛</span></div>
+        <div class="music-volume"><span>音量</span><input id="musicVolume" class="range" type="range" min="0" max="100" step="1" value="78" aria-label="配乐音量" style="--p:78%"><b id="musicVolumeLabel">78</b></div>
+      </div>
+
+      <h3>切片层次 · 自下而上</h3>
+      <div class="layer-list">
+        <div class="layer"><i class="swatch" style="background:linear-gradient(180deg,#8fe0c4,#247c6c)"></i><div><b>青玉池水</b><small>半透明翡翠水色 · 水位 1.30</small></div><em>深约 0.35</em></div>
+        <div class="layer"><i class="swatch" style="background:linear-gradient(135deg,#8b9a52,#4d6438)"></i><div><b>青苔与岸土</b><small>苔痕、腐殖土与细碎草色</small></div><em>0.90 +</em></div>
+        <div class="layer"><i class="swatch" style="background:linear-gradient(135deg,#54483a,#2f2d22)"></i><div><b>荷塘淤泥</b><small>莲根深扎的墨褐软泥</small></div><em>0.75–0.90</em></div>
+        <div class="layer"><i class="swatch" style="background:radial-gradient(circle at 30% 30%,#d9d2bd 0 18%,#8b948a 20% 34%,#5a5446 36% 56%,#b5a98c 58% 72%,#4a4638 74%)"></i><div><b>鹅卵石层</b><small>溪石与细砂胶结的旧河床</small></div><em>0.62–0.75</em></div>
+        <div class="layer"><i class="swatch" style="background:repeating-linear-gradient(180deg,#b38b5e 0 3px,#96704b 3px 5px,#c39c6c 5px 7px)"></i><div><b>夯土层</b><small>一层层夯实的赭黄壤土</small></div><em>0.38–0.62</em></div>
+        <div class="layer"><i class="swatch" style="background:linear-gradient(180deg,#5d7d84,#3e565e)"></i><div><b>青砖层</b><small>错缝平铺的旧青砖</small></div><em>0.24–0.38</em></div>
+        <div class="layer"><i class="swatch" style="background:linear-gradient(160deg,#46545a,#222d33 60%,#56646b)"></i><div><b>深灰岩层</b><small>沉静致密的基岩，托住整方水土</small></div><em>0.00–0.24</em></div>
+      </div>
+
+      <h3>园中清点</h3>
+      <div class="stat-grid">
+        <div class="stat"><b>六</b><span>株岸边垂柳</span></div>
+        <div class="stat"><b>三孔</b><span>青石拱桥</span></div>
+        <div class="stat"><b>六角</b><span>攒尖木亭</span></div>
+        <div class="stat"><b>廿四</b><span>尾水中锦鲤</span></div>
+        <div class="stat"><b>一叶</b><span>乌篷小舟</span></div>
+        <div class="stat"><b>五尺二</b><span>见方 · 切片边长</span></div>
+      </div>
+
+      <h3>晨昏 · 日晷</h3>
+      <div class="drawer-time">
+        <div class="drawer-time-top">
+          <div class="time-readout"><span class="hhmm timeHHMM">07:24</span><span class="meta lightMeta">晨雾初开</span></div>
+          <button id="dayPlayMini" class="round-btn" type="button" aria-label="开启昼夜流转" title="开启 / 暂停昼夜流转">
+            <svg id="dayPlayMiniIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12Z"/></svg>
+          </button>
+        </div>
+        <input class="range warm time-range" type="range" min="0" max="24" step="0.02" value="7.4" aria-label="在园志中调整十二时辰">
+        <div class="time-marks" aria-hidden="true"><span>子夜</span><span>卯时</span><span>午时</span><span>酉时</span><span>子夜</span></div>
+        <div class="sky-modes drawer-sky" role="group" aria-label="昼夜切换">
+          <button class="sky-btn" type="button" data-sky="day" aria-pressed="false" title="切到白昼（D）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+            <span>白昼</span>
+          </button>
+          <button class="sky-btn" type="button" data-sky="night" aria-pressed="true" title="切到月夜（N）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+            <span>月夜</span>
+          </button>
+        </div>
+      </div>
+
+      <h3>把玩之法</h3>
+      <div class="keys">
+        <div class="keyrow"><span>旋转园林 / 俯仰观景</span><kbd>左键拖动</kbd></div>
+        <div class="keyrow"><span>推近 · 拉远</span><kbd>滚轮</kbd></div>
+        <div class="keyrow"><span>平移目光</span><kbd>右键 / Shift + 拖动</kbd></div>
+        <div class="keyrow"><span>漾开一圈涟漪</span><kbd>轻点水面</kbd></div>
+        <div class="keyrow"><span>切换机位</span><kbd>1 – 4</kbd></div>
+        <div class="keyrow"><span>白昼 / 月夜</span><kbd>D / N</kbd></div>
+        <div class="keyrow"><span>播放 / 暂停配乐</span><kbd>M</kbd></div>
+        <div class="keyrow"><span>暂停 / 继续昼夜</span><kbd>空格</kbd></div>
+      </div>
+
+      <div class="tech">
+        <span>原生 WebGPU · WGSL · 纯 JavaScript 模拟</span>
+        <b id="techStats">离线单文件</b>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="loading" id="loading" role="status" aria-live="polite">
+    <div class="seal-big">莲</div>
+    <h2>方寸莲园</h2>
+    <p id="loadingText">研墨铺纸 · 引水成池</p>
+    <div class="brush" aria-hidden="true"></div>
+  </div>
+
+  <div class="fallback hidden" id="fallback" role="alert">
+    <div class="fallback-card">
+      <span class="eyebrow">WEBGPU UNAVAILABLE</span>
+      <h2>这方青玉尚未醒来</h2>
+      <p>《方寸莲园》完全使用原生 WebGPU 与 WGSL 实时绘制，需要支持 WebGPU 的桌面浏览器。请使用较新的 Chrome / Edge（113 及以上），并确认已启用硬件加速；若在虚拟机或远程桌面中，请尝试开启浏览器的 WebGPU 选项。</p>
+      <code id="fallbackDetail"></code>
+    </div>
+  </div>
+</div>
+
+<script id="wgsl" type="x-shader/wgsl">
+/*__WGSL__*/
+</script>
+<script>
+(function () {
+'use strict';
+//__JS__
+})();
+</script>
+</body>
+</html>

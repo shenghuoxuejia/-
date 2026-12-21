@@ -1,0 +1,295 @@
+{
+  "results": [
+    {
+      "name": "portrait 390×844 boots on WebGPU",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "portrait: no horizontal overflow (scrollWidth==390)",
+      "ok": true,
+      "detail": "{\"sw\":390,\"sh\":844}"
+    },
+    {
+      "name": "portrait: canvas backing store at 2× DPR clamp (780×1688)",
+      "ok": true,
+      "detail": "{\"canvas\":[780,1688],\"client\":[390,844],\"dpr\":3}"
+    },
+    {
+      "name": "portrait: top 4 action buttons (incl. 牧歌) are ≥36px and inside viewport",
+      "ok": true,
+      "detail": "[{\"id\":\"btnTour\",\"x\":203,\"y\":14,\"w\":40,\"h\":40,\"b\":54,\"r\":243,\"label\":\"自动巡游\"},{\"id\":\"btnFeed\",\"x\":248,\"y\":14,\"w\":40,\"h\":40,\"b\":54,\"r\":288,\"label\":\"投食\"},{\"id\":\"btnMusic\",\"x\":293,\"y\":14,\"w\":40,\"h\":40,\"b\":54,\"r\":333,\"label\":\"播放配乐《莲园牧歌》\"},{\"id\":\"btnInfo\",\"x\":338,\"y\":14,\"w\":40,\"h\":40,\"b\":54,\"r\":378,\"label\":\"园志\"}]"
+    },
+    {
+      "name": "portrait: schedule card inside viewport & below view dock",
+      "ok": true,
+      "detail": "{\"dock\":{\"x\":91,\"y\":632,\"w\":209,\"h\":39,\"b\":670,\"r\":300},\"schedule\":{\"x\":12,\"y\":678,\"w\":366,\"h\":154,\"b\":832,\"r\":378}}"
+    },
+    {
+      "name": "portrait: large time card hidden, brand compact, hint hidden",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":16,\"y\":16,\"w\":255,\"h\":91,\"b\":107,\"r\":271},\"timeCard\":\"none\",\"hint\":\"none\"}"
+    },
+    {
+      "name": "touch tap on pond spawns ripple rings",
+      "ok": true,
+      "detail": "target=gpu @194,443 ripples 2→5"
+    },
+    {
+      "name": "single-finger touch drag orbits camera",
+      "ok": true,
+      "detail": "{\"dyaw\":-0.292,\"dpitch\":0.101,\"view\":\"free\",\"active\":0}"
+    },
+    {
+      "name": "mobile drawer opens full-width & scrollable",
+      "ok": true,
+      "detail": "{\"open\":true,\"x\":1,\"w\":390,\"h\":844,\"sh\":1674,\"ch\":751,\"overflow\":\"auto\",\"layerRows\":7,\"tech\":\"原生 WebGPU · 196k 面 · 14452 柳叶 · 240 FPS\"}"
+    },
+    {
+      "name": "drawer 日晷 mini play button visible after scroll",
+      "ok": true,
+      "detail": "{\"x\":336,\"y\":314.375,\"w\":32,\"h\":32,\"visible\":true,\"topEl\":\"dayPlayMini\"}"
+    },
+    {
+      "name": "mobile drawer play toggles day flow & time advances",
+      "ok": true,
+      "detail": "hour 7.40 → 7.55"
+    },
+    {
+      "name": "mobile drawer play toggles off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile drawer time slider changes hour & UI to dusk",
+      "ok": true,
+      "detail": "{\"h\":18.4,\"dst\":\"18:24\",\"cn\":\"酉时 · 暮色\"}"
+    },
+    {
+      "name": "mobile close button closes drawer & canvas visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape 844×390 fits without overflow",
+      "ok": true,
+      "detail": "{\"canvas\":[1688,780],\"client\":[844,390],\"sw\":844,\"sh\":390}"
+    },
+    {
+      "name": "landscape cards do not overlap dock & no errors",
+      "ok": true,
+      "detail": "{\"brand\":{\"x\":24,\"y\":22,\"w\":304,\"h\":107,\"b\":129,\"r\":328},\"actions\":{\"x\":435,\"y\":22,\"w\":389,\"h\":40,\"b\":62,\"r\":824},\"dock\":{\"x\":258,\"y\":151,\"w\":327,\"h\":43,\"b\":194,\"r\":586},\"schedule\":{\"x\":20,\"y\":197,\"w\":316,\"h\":173,\"b\":370,\"r\":336},\"time\":{\"display\":\"block\",\"x\":586,\"y\":165,\"w\":238,\"h\":206,\"b\":370,\"r\":824},\"fps\":240}"
+    },
+    {
+      "name": "mobile: no console errors/warnings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: zero external requests",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "layoutP": {
+    "iw": 390,
+    "ih": 844,
+    "sw": 390,
+    "sh": 844,
+    "dpr": 3,
+    "canvas": [
+      780,
+      1688
+    ],
+    "client": [
+      390,
+      844
+    ],
+    "brand": {
+      "x": 16,
+      "y": 16,
+      "w": 255,
+      "h": 91,
+      "b": 107,
+      "r": 271
+    },
+    "actions": {
+      "x": 203,
+      "y": 14,
+      "w": 175,
+      "h": 40,
+      "b": 54,
+      "r": 378
+    },
+    "actionBtns": [
+      {
+        "id": "btnTour",
+        "x": 203,
+        "y": 14,
+        "w": 40,
+        "h": 40,
+        "b": 54,
+        "r": 243,
+        "label": "自动巡游"
+      },
+      {
+        "id": "btnFeed",
+        "x": 248,
+        "y": 14,
+        "w": 40,
+        "h": 40,
+        "b": 54,
+        "r": 288,
+        "label": "投食"
+      },
+      {
+        "id": "btnMusic",
+        "x": 293,
+        "y": 14,
+        "w": 40,
+        "h": 40,
+        "b": 54,
+        "r": 333,
+        "label": "播放配乐《莲园牧歌》"
+      },
+      {
+        "id": "btnInfo",
+        "x": 338,
+        "y": 14,
+        "w": 40,
+        "h": 40,
+        "b": 54,
+        "r": 378,
+        "label": "园志"
+      }
+    ],
+    "dock": {
+      "x": 91,
+      "y": 632,
+      "w": 209,
+      "h": 39,
+      "b": 670,
+      "r": 300
+    },
+    "schedule": {
+      "x": 12,
+      "y": 678,
+      "w": 366,
+      "h": 154,
+      "b": 832,
+      "r": 378
+    },
+    "timeCard": {
+      "display": "none",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "b": 0,
+      "r": 0
+    },
+    "hint": {
+      "display": "none"
+    },
+    "viewBtns": [
+      {
+        "t": "01全景",
+        "x": 96,
+        "y": 637,
+        "w": 49,
+        "h": 29,
+        "b": 665,
+        "r": 145
+      },
+      {
+        "t": "02临水",
+        "x": 146,
+        "y": 637,
+        "w": 49,
+        "h": 29,
+        "b": 665,
+        "r": 195
+      },
+      {
+        "t": "03月门",
+        "x": 196,
+        "y": 637,
+        "w": 49,
+        "h": 29,
+        "b": 665,
+        "r": 245
+      },
+      {
+        "t": "04切面",
+        "x": 246,
+        "y": 637,
+        "w": 49,
+        "h": 29,
+        "b": 665,
+        "r": 295
+      }
+    ]
+  },
+  "layoutL": {
+    "iw": 844,
+    "ih": 390,
+    "sw": 844,
+    "sh": 390,
+    "canvas": [
+      1688,
+      780
+    ],
+    "client": [
+      844,
+      390
+    ],
+    "brand": {
+      "x": 24,
+      "y": 22,
+      "w": 304,
+      "h": 107,
+      "b": 129,
+      "r": 328
+    },
+    "actions": {
+      "x": 435,
+      "y": 22,
+      "w": 389,
+      "h": 40,
+      "b": 62,
+      "r": 824
+    },
+    "dock": {
+      "x": 258,
+      "y": 151,
+      "w": 327,
+      "h": 43,
+      "b": 194,
+      "r": 586
+    },
+    "schedule": {
+      "x": 20,
+      "y": 197,
+      "w": 316,
+      "h": 173,
+      "b": 370,
+      "r": 336
+    },
+    "timeCard": {
+      "display": "block",
+      "x": 586,
+      "y": 165,
+      "w": 238,
+      "h": 206,
+      "b": 370,
+      "r": 824
+    },
+    "err": null,
+    "gpuErrors": [],
+    "fps": 240
+  },
+  "requests": [
+    "file:///C:/Users/hanjingyao/Desktop/%E4%B8%AD%E5%BC%8F%E5%9B%AD%E6%9E%97/.build-tmp/garden.html?v=1797840420341",
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E"
+  ]
+}

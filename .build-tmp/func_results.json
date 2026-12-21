@@ -1,0 +1,202 @@
+{
+  "results": [
+    {
+      "name": "page boots with WebGPU ready",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "document is Chinese & titled 方寸莲园",
+      "ok": true,
+      "detail": "方寸莲园 · 青玉池水里的中式园林"
+    },
+    {
+      "name": "no external script/link/img tags",
+      "ok": true,
+      "detail": "{\"scripts\":2,\"links\":[],\"imgs\":[]}"
+    },
+    {
+      "name": "adapter reports WebGPU",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "canvas covers 1600×1000 viewport",
+      "ok": true,
+      "detail": "{\"canvas\":[1600,1000],\"client\":[1600,1000]}"
+    },
+    {
+      "name": "loading veil hidden, fallback hidden",
+      "ok": true,
+      "detail": "loading hidden"
+    },
+    {
+      "name": "no GPU errors at boot",
+      "ok": true,
+      "detail": "{\"verts\":338199,\"tris\":168752,\"boatVerts\":14912,\"boatTris\":7544,\"leafInstances\":14452,\"lotus\":{\"floatCount\":44,\"flowerCount\":15,\"budCount\":5},\"pebbles\":150,\"lights\":4,\"routeLen\":9.589900950955892,\"fish\":24,\"gpuErrors\":[]}"
+    },
+    {
+      "name": "initial stage UI 靠岸 / 07:24 / 辰时",
+      "ok": true,
+      "detail": "靠岸 | 07:24 | 辰时 · 晨雾"
+    },
+    {
+      "name": "all resources inline (performance resource entries empty)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "投食 button starts feeding and shows toast",
+      "ok": true,
+      "detail": "{\"ripples\":[1,5],\"toast\":\"一撮鱼食落水，锦鲤从四面游来。\",\"d\":\"1.00\",\"feedPos\":[-0.5648347109183669,0.5734118659980596]}"
+    },
+    {
+      "name": "feeding spawns ripples at feed point",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clicking pond water spawns ripple rings (no camera move)",
+      "ok": true,
+      "detail": "target=gpu pos=789,574 ripples 5→8"
+    },
+    {
+      "name": "drag orbits camera (yaw & pitch respond)",
+      "ok": true,
+      "detail": "{\"dyaw\":\"-0.486\",\"pitch\":\"0.491\"}"
+    },
+    {
+      "name": "manual orbit clears preset highlight (view=free)",
+      "ok": true,
+      "detail": "{\"view\":\"free\",\"active\":0}"
+    },
+    {
+      "name": "mouse wheel zooms in (distance shrinks)",
+      "ok": true,
+      "detail": "11.10 → 9.02"
+    },
+    {
+      "name": "临水 button sets shore preset & active chip",
+      "ok": true,
+      "detail": "{\"yaw\":-0.52,\"pitch\":0.27,\"dist\":7.6}"
+    },
+    {
+      "name": "key 3 switches to 月门 (gate) preset",
+      "ok": true,
+      "detail": "{\"view\":\"gate\",\"active\":\"gate\",\"yaw\":-0.4200420334143258,\"tx\":0.42,\"tz\":-2.05}"
+    },
+    {
+      "name": "自动巡游 starts tour (aria-pressed, no active preset)",
+      "ok": true,
+      "detail": "{\"tour\":true,\"pressed\":\"true\",\"active\":0,\"yaw\":-0.3328749999999982}"
+    },
+    {
+      "name": "tour advances camera yaw over time",
+      "ok": true,
+      "detail": "-0.333 → -0.264"
+    },
+    {
+      "name": "自动巡游 toggles off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stage chip 穿桥 jumps & runs boat (toast, UI)",
+      "ok": true,
+      "detail": "{\"t\":17.98,\"stage\":\"穿桥\",\"toast\":\"舟行已至「穿桥」\"}"
+    },
+    {
+      "name": "boat pause button halts schedule",
+      "ok": true,
+      "detail": "t 18.042 → 18.042"
+    },
+    {
+      "name": "boat resume button continues schedule",
+      "ok": true,
+      "detail": "t 18.04 → 18.68"
+    },
+    {
+      "name": "boat slider scrubs to 绕池 and pauses",
+      "ok": true,
+      "detail": "{\"t\":35,\"auto\":false,\"stage\":\"绕池\",\"chip\":\"tour\",\"mood\":\"绕池 · 锦鳞随行\",\"bt\":\"00:35 / 01:04\",\"pressed\":\"false\"}"
+    },
+    {
+      "name": "boat cycle wraps 64s back to 靠岸",
+      "ok": true,
+      "detail": "{\"t\":0.6,\"stage\":\"靠岸\"}"
+    },
+    {
+      "name": "day play starts slow daylight flow",
+      "ok": true,
+      "detail": "hour 7.40 → 7.58"
+    },
+    {
+      "name": "day pause stops time",
+      "ok": true,
+      "detail": "7.590 → 7.590"
+    },
+    {
+      "name": "time slider 21.5 → 亥时·月夜 21:30",
+      "ok": true,
+      "detail": "{\"cn\":\"亥时 · 月夜\",\"hm\":\"21:30\",\"meta\":\"月照方寸\"}"
+    },
+    {
+      "name": "Space key toggles day flow on/off",
+      "ok": true,
+      "detail": "on=true off=false"
+    },
+    {
+      "name": "info drawer opens with aria sync & content",
+      "ok": true,
+      "detail": "{\"x\":1176,\"w\":424,\"rows\":0,\"tech\":\"原生 WebGPU · 196k 面 · 14452 柳叶 · 240 FPS\"}"
+    },
+    {
+      "name": "Escape closes drawer",
+      "ok": true,
+      "detail": "{\"open\":false,\"hidden\":\"true\",\"expanded\":\"false\"}"
+    },
+    {
+      "name": "info close button closes drawer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "24 koi remain in pond & inside cut faces",
+      "ok": true,
+      "detail": "maxAbsXZ=2.135 offenders=[]"
+    },
+    {
+      "name": "rendering steady: no errors, no GPU validation errors, healthy fps",
+      "ok": true,
+      "detail": "{\"fps\":240,\"ripples\":8,\"activeRipples\":8,\"err\":null,\"gpuErrors\":[]}"
+    },
+    {
+      "name": "zero external network requests",
+      "ok": true,
+      "detail": "requests=2 offenders=[]"
+    },
+    {
+      "name": "zero console errors/warnings or exceptions",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "requests": [
+    "file:///C:/Users/hanjingyao/Desktop/%E4%B8%AD%E5%BC%8F%E5%9B%AD%E6%9E%97/.build-tmp/garden.html?v=1797840393023",
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E"
+  ],
+  "consoleBad": [],
+  "steady": {
+    "fish": 24,
+    "out": [],
+    "rb": 2.135,
+    "gpuErrors": [],
+    "fps": 240,
+    "rip": 8,
+    "ripCount": 8,
+    "err": null,
+    "hour": 6.859999999999999,
+    "boatT": 7.512399999999949,
+    "toast": "舟行已至「穿桥」"
+  }
+}
